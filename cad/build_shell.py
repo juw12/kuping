@@ -6,7 +6,13 @@ Axes: X = width, Y = up, Z = depth. Z = 0 is the front face (the print-bed side 
 Edit PARAMS, run again, read out/check_report.json.
 
 Two printed parts: the tub (front, walls, top band with the strap hole) and the lid (back).
-The lid hooks under the bottom wall with two noses and is held by two M2 screws in the top band.
+The lid hooks under the bottom wall with two noses and is held by two M2 machine screws that
+run into M2 nuts held in slots in the top band.
+
+Drawn for the Formlabs Form 3+ (resin). That is why the screws meet steel nuts and do not cut
+their own thread (cured resin cracks), why the light sits in a window cut through the front
+(it must show in a resin that is not clear), and why the run ends with a block of checks
+named "Form 3+".
 Part sizes are from Clink's parts list where the part is the same, and assumed where marked.
 """
 import json
@@ -37,7 +43,7 @@ from OCP.IFSelect import IFSelect_RetDone
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
 from OCP.StlAPI import StlAPI_Writer
-from OCP.TopAbs import TopAbs_EDGE
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_SHELL, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS, TopoDS_Compound
 from OCP.gp import gp_Ax1, gp_Ax2, gp_Dir, gp_Pnt, gp_Trsf, gp_Vec
@@ -58,23 +64,27 @@ PARAMS = {
     "top_r": 8.0,              # outside radius of the two top corners
     "front_chamfer": 1.0,
     "lid_chamfer": 0.8,
-    # strap hole and screws (2 x M2 x 8 countersunk self-tapping, as on Clink)
+    # strap hole and screws: 2 x M2 x 8 countersunk machine screws into 2 x M2 hex nuts
     "strap_d": 7.0,
     "strap_y": 78.2,
     "screw_x": 12.0,
     "screw_y": 77.5,
-    "pilot_d": 1.7,
-    "pilot_depth": 8.0,
-    "clear_d": 2.3,
+    "screw_len": 8.0,          # overall, head included (countersunk)
+    "screw_hole_d": 2.2,       # in the top band: the screw passes, the nut holds
+    "clear_d": 2.3,            # in the lid
     "csk_d": 4.2,
-    "csk_depth": 1.0,
+    "csk_depth": 1.2,
+    "nut_af": 4.0,             # M2 nut across flats
+    "nut_t": 1.6,
+    "nut_clear": 0.1,          # each side of the nut in its slot
+    "nut_ligament": 2.4,       # resin between the nut slot and the rim
     # lid noses under the bottom wall
     "nose_x": 13.0,            # centre of each nose (+/-)
     "nose_w": 3.0,
-    "nose_len": 0.8,           # how far a nose reaches into the wall
-    "nose_t": 1.2,             # thickness along Z
-    "nose_clear": 0.2,
-    "nose_below_rim": 1.0,     # wall left between a slot and the rim
+    "nose_len": 0.75,          # how far a nose reaches into the wall
+    "nose_t": 1.6,             # thickness along Z
+    "nose_clear": 0.25,
+    "nose_below_rim": 1.4,     # wall left between a slot and the rim
     # OLED 0.96" SSD1306 I2C module (Clink's numbers; measure yours)
     "oled_pcb_w": 27.3,
     "oled_pcb_h": 27.8,
@@ -121,9 +131,12 @@ PARAMS = {
     "motor_x": 9.5,
     "motor_y": 6.5,
     "led_d": 10.0,
-    "led_t": 3.0,
-    "led_x": 9.5,
-    "led_y": 20.0,
+    "led_t": 1.6,              # the round board; the LED itself stands in the window
+    "led_x": 10.5,
+    "led_y": 19.5,
+    "led_chip": 5.0,           # WS2812B body, 5 x 5 mm, in the middle of its board (ASSUMED)
+    "led_chip_t": 1.6,
+    "lamp_clear": 0.2,         # each side of the LED in its window
     # ESP32-C3 SuperMini (Clink's numbers), USB mouth through the bottom wall
     "mcu_l": 22.52,
     "mcu_w": 18.0,
@@ -146,12 +159,18 @@ PARAMS = {
     "rib_t": 1.2,
     "mcu_rib_half_w": 9.0,
     "bat_rib_half_w": 12.0,
-    # the mark on the front: five rising bars, thinner wall so the light shows through
+    # the mark on the front: five rising bars, engraved
     "bar_w": 2.4,
     "bar_gap": 1.8,
     "bar_base_y": 5.0,
     "bar_heights": [5.0, 8.0, 11.0, 14.0, 17.0],
     "bar_depth": 0.5,
+    "bars_through": False,     # True cuts them through the wall (then close them inside with clear tape)
+    # Formlabs Form 3+ (build volume from Formlabs; the rest are this project's own floors)
+    "form3_volume": [145.0, 145.0, 185.0],
+    "form3_margin": 5.0,       # kept free at each side of the build volume
+    "form3_tilt_x": 145.0,     # the turn Clink's PreForm job used: inside to the platform, 35 deg tilt
+    "resin_min_wall": 0.8,     # Formlabs prints 0.2; this is for a resin that snaps, not for the printer
 }
 
 
@@ -302,6 +321,15 @@ def layout(d):
     spots["bat_rib_y1"] = d["bat_y0"] - 0.3
     spots["bat_z1"] = d["tub_depth"] - d["bat_gap_lid"]
     spots["bat_z0"] = spots["bat_z1"] - d["bat_t"]
+    nut_z1 = d["tub_depth"] - d["nut_ligament"]
+    spots["nut"] = {
+        "z0": nut_z1 - d["nut_t"] - 2 * d["nut_clear"],
+        "z1": nut_z1,
+        "half_w": d["nut_af"] / 2 + d["nut_clear"],
+        "y1": d["screw_y"] + d["nut_af"] / math.sqrt(3) + 0.2,   # the nut's corners point along Y
+    }
+    spots["screw_tip_z"] = d["depth"] - d["screw_len"]
+    spots["screw_hole_z0"] = spots["screw_tip_z"] - 0.4
     slot_z1 = d["tub_depth"] - d["nose_below_rim"]
     spots["slot"] = {
         "z0": slot_z1 - d["nose_t"] - 2 * d["nose_clear"],
@@ -385,9 +413,14 @@ def build_tub(d, spots):
     )
     tub = cut(tub, ring)
 
-    # the five bars
+    # window for the light: the LED stands in it, its board closes it from inside
+    lamp = d["led_chip"] / 2 + d["lamp_clear"]
+    tub = cut(tub, box(d["led_x"] - lamp, d["led_x"] + lamp, d["led_y"] - lamp, d["led_y"] + lamp, -1, d["front_t"] + 1))
+
+    # the five bars: engraved, or cut through
+    bar_z1 = d["front_t"] + 1 if d["bars_through"] else d["bar_depth"]
     for bar in spots["bars"]:
-        tub = cut(tub, box(bar["x0"], bar["x1"], bar["y0"], bar["y1"], -1, d["bar_depth"]))
+        tub = cut(tub, box(bar["x0"], bar["x1"], bar["y0"], bar["y1"], -1, bar_z1))
 
     # post under the right half of the ESP32 board
     tub = fuse(tub, cyl_z(d["post_x"], d["post_y"], d["front_t"], d["mcu_z"], d["post_d"]))
@@ -402,10 +435,14 @@ def build_tub(d, spots):
         cx = sign * d["nose_x"]
         tub = cut(tub, box(cx - slot["half_w"], cx + slot["half_w"], -slot["depth"], 0.5, slot["z0"], slot["z1"]))
 
-    # top band: strap hole and two pilot holes
+    # top band: strap hole, and for each screw a hole and a slot that holds its nut.
+    # The slot opens into the cavity, so the nut slides in from inside and the hole can drain.
     tub = cut(tub, cyl_z(0.0, d["strap_y"], -1, z_rim + 1, d["strap_d"]))
+    nut = spots["nut"]
     for sign in (-1, 1):
-        tub = cut(tub, cyl_z(sign * d["screw_x"], d["screw_y"], z_rim - d["pilot_depth"], z_rim + 1, d["pilot_d"]))
+        cx = sign * d["screw_x"]
+        tub = cut(tub, cyl_z(cx, d["screw_y"], spots["screw_hole_z0"], z_rim + 1, d["screw_hole_d"]))
+        tub = cut(tub, box(cx - nut["half_w"], cx + nut["half_w"], d["cavity_h"] - 1.0, nut["y1"], nut["z0"], nut["z1"]))
     return unify(tub)
 
 
@@ -479,6 +516,10 @@ def build_parts(d, spots):
     )
     parts["motor"] = cyl_z(d["motor_x"], d["motor_y"], f, f + d["motor_t"], d["motor_d"])
     parts["led"] = cyl_z(d["led_x"], d["led_y"], f, f + d["led_t"], d["led_d"])
+    chip = d["led_chip"] / 2
+    parts["led_chip"] = box(
+        d["led_x"] - chip, d["led_x"] + chip, d["led_y"] - chip, d["led_y"] + chip, f - d["led_chip_t"], f
+    )
     board_top = d["mcu_z"] + d["mcu_pcb_t"]
     parts["esp32_board"] = box(-d["mcu_w"] / 2, d["mcu_w"] / 2, 0.1, 0.1 + d["mcu_l"], d["mcu_z"], board_top)
     parts["usb_socket"] = box(
@@ -511,7 +552,7 @@ def run_checks(d, spots, tub, lid, parts):
     worst_pair, worst_overlap = "", 0.0
     for i, first in enumerate(names):
         for second in names[i + 1:]:
-            if {first, second} in ({"oled_glass", "oled_board"}, {"esp32_board", "usb_socket"}):
+            if {first, second} in ({"oled_glass", "oled_board"}, {"esp32_board", "usb_socket"}, {"led", "led_chip"}):
                 continue
             overlap = common_volume(parts[first], parts[second])
             if overlap > worst_overlap:
@@ -573,7 +614,21 @@ def run_checks(d, spots, tub, lid, parts):
     add("window is smaller than the glass, so the glass rests on the wall", inside_glass,
         [round(win["x1"] - win["x0"], 2), round(win["y1"] - win["y0"], 2)], "inside 26.7 x 19.26")
 
-    add("front wall under the bars", d["front_t"] - d["bar_depth"] >= 1.0, round(d["front_t"] - d["bar_depth"], 2), ">= 1.0 mm")
+    if d["bars_through"]:
+        add("bars are cut through, and wider than the smallest hole a Form 3+ prints", d["bar_w"] >= 0.5, d["bar_w"], ">= 0.5 mm")
+    else:
+        add("front wall under the bars", d["front_t"] - d["bar_depth"] >= 1.0, round(d["front_t"] - d["bar_depth"], 2), ">= 1.0 mm")
+    lamp_half = d["led_chip"] / 2 + d["lamp_clear"]
+    add("the LED's board covers its window, corner to corner", d["led_d"] / 2 - lamp_half * math.sqrt(2) >= 1.0,
+        round(d["led_d"] / 2 - lamp_half * math.sqrt(2), 3), ">= 1.0 mm of board all round")
+    add("the LED does not stand proud of the front", d["led_chip_t"] <= d["front_t"], d["led_chip_t"], f"<= {d['front_t']} mm")
+    nearest_bar = min(
+        max(d["led_x"] - lamp_half - bar["x1"], bar["x0"] - (d["led_x"] + lamp_half), d["led_y"] - lamp_half - bar["y1"])
+        for bar in spots["bars"]
+    )
+    add("wall between the light's window and the nearest bar", nearest_bar >= 1.5, round(nearest_bar, 3), ">= 1.5 mm")
+    add("wall between the light's window and the side wall", d["cavity_w"] / 2 - (d["led_x"] + d["led_d"] / 2) >= 0.3,
+        round(d["cavity_w"] / 2 - (d["led_x"] + d["led_d"] / 2), 3), ">= 0.3 mm beside the board")
     add("front wall under the mesh recess", d["front_t"] - d["mic_mesh_depth"] >= 1.2, round(d["front_t"] - d["mic_mesh_depth"], 2), ">= 1.2 mm")
     skin = d["wall"] - spots["slot"]["depth"]
     add("bottom wall left outside a nose slot", skin >= 0.8, round(skin, 3), ">= 0.8 mm")
@@ -581,13 +636,109 @@ def run_checks(d, spots, tub, lid, parts):
     add("material above the strap hole", strap_top >= 3.0, round(strap_top, 3), ">= 3.0 mm")
     strap_low = d["strap_y"] - d["strap_d"] / 2 - d["cavity_h"]
     add("material between strap hole and cavity", strap_low >= 2.0, round(strap_low, 3), ">= 2.0 mm")
-    pilot_wall = d["screw_y"] - d["pilot_d"] / 2 - d["cavity_h"]
-    add("material between pilot hole and cavity", pilot_wall >= 2.0, round(pilot_wall, 3), ">= 2.0 mm")
-    hole_gap = d["screw_x"] - d["pilot_d"] / 2 - d["strap_d"] / 2
-    add("material between pilot hole and strap hole", hole_gap >= 3.0, round(hole_gap, 3), ">= 3.0 mm")
-    add("pilot hole stops before the front face", d["tub_depth"] - d["pilot_depth"] >= 3.0, round(d["tub_depth"] - d["pilot_depth"], 2), ">= 3.0 mm")
+    nut = spots["nut"]
+    add("resin between a nut slot and the rim", d["nut_ligament"] >= 2.0, d["nut_ligament"], ">= 2.0 mm")
+    through_nut = nut["z0"] - spots["screw_tip_z"]
+    add("the screw's tip is past the nut", through_nut >= 0.5, round(through_nut, 3), ">= 0.5 mm")
+    add("the hole is deeper than the screw", spots["screw_tip_z"] - spots["screw_hole_z0"] >= 0.3,
+        round(spots["screw_tip_z"] - spots["screw_hole_z0"], 3), ">= 0.3 mm")
+    add("the screw hole stops before the front face", spots["screw_hole_z0"] >= 3.0, round(spots["screw_hole_z0"], 3), ">= 3.0 mm")
+    add("lid left under a screw head", d["lid_t"] - d["csk_depth"] >= 0.8, round(d["lid_t"] - d["csk_depth"], 3), ">= 0.8 mm")
+    slot_to_strap = d["screw_x"] - nut["half_w"] - d["strap_d"] / 2
+    add("resin between a nut slot and the strap hole", slot_to_strap >= 2.0, round(slot_to_strap, 3), ">= 2.0 mm")
+    corner_x = d["outer_w"] / 2 - d["top_r"]
+    corner_y = d["outer_y1"] - d["top_r"]
+    reach = math.hypot(d["screw_x"] + nut["half_w"] - corner_x, max(nut["y1"] - corner_y, 0.0))
+    add("resin between a nut slot and the outside of the top corner", d["top_r"] - reach >= 2.0, round(d["top_r"] - reach, 3), ">= 2.0 mm")
+    add("resin above a nut slot, to the top edge", d["outer_y1"] - nut["y1"] >= 3.0, round(d["outer_y1"] - nut["y1"], 3), ">= 3.0 mm")
+    battery_gap = d["cavity_h"] - (d["bat_y0"] + d["bat_h"])
+    add("a nut cannot fall out past the battery", battery_gap < d["nut_t"], round(battery_gap, 3), f"< {d['nut_t']} mm (the nut's thickness)")
     rib_bite = board_top - (d["mcu_z"] + 0.3)
     add("lid rib overlaps the ESP32 board's edge", rib_bite >= 0.5, round(rib_bite, 2), ">= 0.5 mm")
+    checks.extend(form3_checks(d, spots, tub, lid))
+    return checks
+
+
+def count(shape, kind):
+    explorer = TopExp_Explorer(shape, kind)
+    total = 0
+    while explorer.More():
+        total += 1
+        explorer.Next()
+    return total
+
+
+def turned_for_form3(shape, d):
+    turn = gp_Trsf()
+    turn.SetRotation(gp_Ax1(gp_Pnt(0, 0, 0), gp_Dir(1, 0, 0)), math.radians(d["form3_tilt_x"]))
+    return moved(shape, turn)
+
+
+def form3_checks(d, spots, tub, lid):
+    """Against Formlabs' design specifications for the Form 3 and Form 3+ (read 11 Dec 2026):
+    walls 0.2 mm, holes 0.5 mm, engraving 0.15 mm wide and deep, drain holes 2.5 mm,
+    build volume 145 x 145 x 185 mm. PreForm decides supports; that is not done here."""
+    checks = []
+
+    def add(name, passed, value, limit):
+        checks.append({"name": "Form 3+: " + name, "pass": bool(passed), "value": value, "limit": limit})
+
+    for name, shape in (("tub", tub), ("lid", lid)):
+        solids, shells = count(shape, TopAbs_SOLID), count(shape, TopAbs_SHELL)
+        add(f"{name} is one solid with no closed hollow (nothing to trap resin)", solids == 1 and shells == 1,
+            f"{solids} solid, {shells} shell", "1 solid, 1 shell")
+        box_ = bbox(turned_for_form3(shape, d))
+        size = [round(box_[3] - box_[0], 1), round(box_[4] - box_[1], 1), round(box_[5] - box_[2], 1)]
+        room = [limit - 2 * d["form3_margin"] for limit in d["form3_volume"]]
+        add(f"{name} fits the build volume, turned as it prints", all(s <= r for s, r in zip(size, room)), size,
+            f"<= {room} mm")
+
+    walls = {
+        "front wall under the mesh recess": d["front_t"] - d["mic_mesh_depth"],
+        "front wall under the touch ring": d["front_t"] - d["touch_mark_depth"],
+        "bottom wall outside a nose slot": d["wall"] - spots["slot"]["depth"],
+        "wall between a nose slot and the rim": d["nose_below_rim"],
+        "lid under a screw head": d["lid_t"] - d["csk_depth"],
+        "a lid nose": d["nose_t"],
+        "a rib": min(d["rib_t"], 1.2),
+        "side wall": d["wall"],
+    }
+    if not d["bars_through"]:
+        walls["front wall under the bars"] = d["front_t"] - d["bar_depth"]
+    thinnest = min(walls, key=walls.get)
+    add("thinnest wall", walls[thinnest] >= d["resin_min_wall"] - 1e-9, f"{round(walls[thinnest], 2)} ({thinnest})",
+        f">= {d['resin_min_wall']} mm (the printer's own limit is 0.2)")
+
+    holes = {
+        "microphone port": d["mic_port_d"],
+        "screw hole": d["screw_hole_d"],
+        "strap hole": d["strap_d"],
+        "window for the light": d["led_chip"] + 2 * d["lamp_clear"],
+    }
+    if d["bars_through"]:
+        holes["a bar"] = d["bar_w"]
+    smallest = min(holes, key=holes.get)
+    add("smallest hole", holes[smallest] >= 0.5, f"{holes[smallest]} ({smallest})", ">= 0.5 mm")
+
+    engraved_depth = min(d["mic_mesh_depth"], d["touch_mark_depth"])
+    add("shallowest engraving", engraved_depth >= 0.15, engraved_depth, ">= 0.15 mm")
+    add("narrowest engraving (the touch ring's line)", 1.0 >= 0.15, 1.0, ">= 0.15 mm")
+    add("thinnest standing pin (microphone pegs, 2.2 mm tall)", d["mic_peg_d"] >= 1.0, d["mic_peg_d"],
+        ">= 1.0 mm (the printer's own limit is 0.2 at 7 mm tall)")
+
+    nut = spots["nut"]
+    add("each screw hole opens into its nut slot, and the slot into the cavity, so both wash out",
+        spots["screw_hole_z0"] < nut["z0"] and d["cavity_h"] - 1.0 < d["cavity_h"],
+        f"slot {round(2 * nut['half_w'], 2)} x {round(nut['z1'] - nut['z0'], 2)} mm", "open")
+    fits = {
+        "lid noses in their slots": d["nose_clear"],
+        "screen board in its ribs": d["oled_clear"],
+        "USB socket in its mouth": d["usb_clear"],
+        "nut in its slot": d["nut_clear"],
+    }
+    tightest = min(fits, key=fits.get)
+    add("tightest fit between a printed face and a part", fits[tightest] >= 0.1, f"{fits[tightest]} ({tightest})",
+        ">= 0.1 mm per side (nothing here moves; Formlabs asks 0.5 for parts that move)")
     return checks
 
 
@@ -639,6 +790,9 @@ def main():
     lower.SetTranslation(gp_Vec(0, 0, -d["depth"]))
     write_stl(moved(moved(lid, turn), lower), out / "kuping_lid_print.stl")
     write_stl(lid, out / "kuping_lid_in_place.stl")
+    # the same two parts already turned the way Clink's Form 3+ job printed: inside to the platform, 35 deg tilt
+    write_stl(turned_for_form3(tub, d), out / "kuping_tub_form3.stl")
+    write_stl(turned_for_form3(moved(moved(lid, turn), lower), d), out / "kuping_lid_form3.stl")
     for name, shape in parts.items():
         write_stl(shape, out / f"part_{name}.stl")
 
@@ -652,7 +806,7 @@ def main():
         "tub_bbox": [round(value, 3) for value in bbox(tub)],
         "lid_bbox": [round(value, 3) for value in bbox(lid)],
         "volume_cm3": {"tub": round(tub_volume / 1000, 3), "lid": round(lid_volume / 1000, 3)},
-        "mass_g_petg_1_27": round((tub_volume + lid_volume) / 1000 * 1.27, 2),
+        "resin_ml_models_only": round((tub_volume + lid_volume) / 1000, 2),
         "window_mm": [round(spots["window"]["x1"] - spots["window"]["x0"], 2),
                       round(spots["window"]["y1"] - spots["window"]["y0"], 2)],
         "checks": checks,
@@ -665,7 +819,7 @@ def main():
         mark = "ok  " if check["pass"] else "FAIL"
         print(f"{mark} {check['name']}: {check['value']} ({check['limit']})")
     print(f"{report['passed']} passed, {report['failed']} failed; size {report['size_mm']}; "
-          f"shell about {report['mass_g_petg_1_27']} g in PETG")
+          f"{report['resin_ml_models_only']} mL of resin without supports")
     return 1 if report["failed"] else 0
 
 

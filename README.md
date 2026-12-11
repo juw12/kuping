@@ -4,7 +4,7 @@ A tag for a bag strap or a belt loop, 36.6 x 86.8 x 15.6 mm, that shows how loud
 week's safe sound you have used. Built on Clink's parts plus one microphone and one light. For concerts,
 festivals, clubs, sound horeg, and anyone who stands near speakers.
 
-A design only: it has never been built. Printable shell, firmware, parts list.
+A design only: it has never been built. A shell drawn for the Formlabs Form 3+ resin printer, firmware, parts list.
 
 ![The shell: front, closed, open with the front layer of parts, open with all parts, the lid's inside](cad/out/views.png)
 
@@ -13,8 +13,9 @@ What it does, as designed:
 - **A big number**: the sound level now, in dB(A), once a second.
 - **"24 MIN LEFT"**: how long you can stay at this level before the week's allowance is gone.
 - **A bar that fills**: how much of the week is used. It is kept when the tag sleeps.
-- **A glow through the shell**: off when quiet, green from 70, amber from 85, red from 100, blinking red when the
-  microphone is at its ceiling, blinking violet when the week is used up.
+- **A light on the front**: off when quiet, green from 70, amber from 85, red from 100, blinking red when the
+  microphone is at its ceiling, blinking violet when the week is used up. The LED stands in a small window, so
+  it shows in any resin.
 - **A buzz you feel in a crowd** at 50 %, 80 % and 100 % of the week, and when the last 15 minutes averaged 100 dB.
 - One touch pad: tap for the next screen, hold 3 s to sleep, hold 8 s on the WEEK screen for a new week.
 
@@ -23,6 +24,9 @@ What it does, as designed:
 ## Read this first: what is not proven
 
 - **Never built.** No part has been bought for it, nothing is soldered, nothing is printed.
+- **Drawn for the Form 3+, not yet through PreForm.** The shell passes this project's own checks against
+  Formlabs' published design numbers. PreForm, which decides supports and finds suction cups, has not seen it:
+  PreForm is not on the computer this was drawn on. Until it has, "printable" is a claim, not a result.
 - **The sketch is not compiled.** `firmware/kuping/kuping.ino` was written for ESP32 Arduino core 3.x and has
   never been through a compiler. This computer has no Arduino tools. What is tested is the arithmetic it calls
   (`KupingCore.h`), on a computer, with made-up sound.
@@ -75,7 +79,7 @@ left are the part that helps.
 | NIOSH Sound Level Meter | Free app, iPhone only | Yes | A search tool, 11 Dec 2026 |
 | A handheld dB meter | A tool with a number | No | General knowledge, not checked today |
 | [esp32-i2s-slm](https://github.com/ikostoski/esp32-i2s-slm) | Open firmware for an ESP32 and the same microphone, GPL-3 | No: levels only | A search tool; its code was not read and none of it is used here |
-| **This design** | A tag you clip on, about Rp 197,800 in parts | Yes, and the minutes left | |
+| **This design** | A tag you clip on, about Rp 192,300 in parts plus resin | Yes, and the minutes left | |
 
 The search found no open hardware tag that shows a dose. That is one search, not proof that none exists.
 An Apple Watch does more and is proven. This is for people who do not have one.
@@ -94,19 +98,41 @@ compiler warnings, Apple clang 17.
 
 The filters use whole numbers only, because the ESP32-C3 has no floating-point unit.
 
-**The shell** (`python cad/build_shell.py`, 11 Dec 2026): 56 of 56 checks.
+**The shell** (`python cad/build_shell.py`, 11 Dec 2026): 79 of 79 checks.
 
 - Both printed parts are valid solids. No bought part cuts into the shell, and no two parts overlap.
 - Gaps: battery to lid 0.3 mm, battery to screen board 1.3 mm, ESP32 board to charger 0.5 mm, USB socket 0.33 mm each side.
-- Walls: 1.1 mm under the bars, 3.3 mm above the strap hole, 0.8 mm outside the lid's nose slots.
-- Changed one size at a time and rebuilt (thinner cell, thicker wall, larger strap hole): the model rebuilds,
+- Screws: each M2 x 8 screw passes its nut by 1.8 mm; 2.4 mm of resin between a nut slot and the rim.
+- Changed one size at a time and rebuilt (thinner cell, shorter screws, bars cut through): the model rebuilds,
   and the check that should object does.
+
+**For the Form 3+** (the last 11 of those checks). Formlabs' numbers were read through a search tool on
+11 Dec 2026 from its page "Design specifications for 3D models (Form 3/Form 3B)".
+
+| | This shell | Formlabs' limit |
+|---|---|---|
+| Size as it prints, tub / lid | 36.6 x 78.3 x 60.4 mm / 36.6 x 72.8 x 51.0 mm | 145 x 145 x 185 mm |
+| Thinnest wall | 0.8 mm (under a screw head, outside a nose slot) | 0.2 mm |
+| Smallest hole | 1.6 mm (microphone port) | 0.5 mm |
+| Shallowest engraving | 0.3 mm | 0.15 mm |
+| Thinnest standing pin | 1.6 mm, 2.2 mm tall | 0.2 mm at 7 mm tall |
+| Closed hollows | none: each part is one solid with one skin | drain holes of 2.5 mm if there were |
+| Tightest fit to a part | 0.1 mm a side (nut in its slot); nothing moves | 0.5 mm between parts that move |
+
+What was changed for resin, which snaps where filament bends:
+
+- **No screw cuts its own thread.** Two M2 machine screws run into steel M2 nuts. Each nut slides into a slot
+  from inside the cavity and cannot turn. Each screw hole opens into its slot, so both wash out.
+- **The light sits in a window**, 5.4 mm square, cut through the front. Its round board closes the window
+  from inside. Nothing depends on a clear resin.
+- **The lid's two noses are 1.6 mm thick** with 1.4 mm of wall over them, and they hook in without bending.
+- The project's own floor for walls is 0.8 mm, four times what the printer can print.
 
 Six part sizes are assumed, not measured, and are marked so in `PARAMS`: the microphone board, the touch pad,
 the light, the battery, the back of the screen and the USB socket's overhang.
 
-Shell: 19.5 cm3, about 25 g in PETG. Built with OpenCascade from a script, the way Clink's shell is. No CAD
-program is installed on this computer, so nobody has opened the STEP files in one.
+Shell: 19.4 mL of resin for the two parts before supports. Built with OpenCascade from a script, the way
+Clink's shell is. No CAD program is installed on this computer, so nobody has opened the STEP files in one.
 
 ## Build notes
 
@@ -117,9 +143,17 @@ tag sleeps instead (hold 3 s), and wakes on a touch.
   for about 255 mA, which suits an 800 mAh cell. With Clink's 250 mAh cell use 10 k (130 mA). Clink's
   `BUILD.md`, section 3, has the steps.
 - The microphone's bare side faces the front wall, its hole over the port, with a ring of foam tape around
-  the hole as a seal. The light faces the front wall too.
-- Print the tub front-face down and the lid outside down, in translucent PETG so the light shows through.
-- Hook the lid's two noses under the bottom wall, swing it shut, fasten two M2 x 8 screws by the strap hole.
+  the hole as a seal.
+- The light's board is glued face-down over its window, the LED standing in the window.
+- The motor, the charger and the touch pad lie on the front wall on foam tape.
+- **Print (Form 3+).** Load `cad/out/kuping_tub_form3.stl` and `cad/out/kuping_lid_form3.stl`. They are already
+  turned the way Clink's job passed PreForm's four checks on this printer: inside to the platform, tilted
+  35 degrees (X = 145 on the files as drawn). Automatic supports, then "layout all". That turn is copied from
+  Clink's job; it has not been tried on these two parts. Loaded open side up, a tub is a suction cup.
+- Resin: any. Rigid 10K is what Clink's job used; it is stiff and breaks at about 1 % stretch, which is what
+  the nuts and the thick noses are for. Wash the nut slots and the screw holes through with a syringe.
+- Slide a nut into each slot before the battery goes in; the battery then keeps them there.
+- Hook the lid's two noses under the bottom wall, swing it shut, fasten two M2 x 8 machine screws by the strap hole.
 - Calibrate once: beside a sound level meter in steady noise, read both, and type `cal` with the difference.
 
 Battery (estimates): about 40 mA awake, so about 16 h on 640 usable mAh; about 0.3 mA asleep.
@@ -131,7 +165,8 @@ Battery (estimates): about 40 mA awake, so about 16 h on 640 usable mAh; about 0
 | `cad/build_shell.py` | The shell, from one table of sizes; writes `cad/out/` and the check report |
 | `cad/out/kuping_tub.step`, `cad/out/kuping_lid.step` | The two printed parts |
 | `cad/out/kuping_assembly.step` | Both, with blocks the size of the bought parts |
-| `cad/out/kuping_tub_print.stl`, `cad/out/kuping_lid_print.stl` | The same two parts, turned for the printer |
+| `cad/out/kuping_tub_form3.stl`, `cad/out/kuping_lid_form3.stl` | The same two parts, turned for the Form 3+ |
+| `cad/out/kuping_tub_print.stl`, `cad/out/kuping_lid_print.stl` | The same two parts lying flat |
 | `cad/render_views.py` | Draws `cad/out/views.png` from the STL files |
 | `firmware/kuping/KupingCore.h` | A-weighting, level, dose, alerts; no Arduino in it |
 | `firmware/kuping/kuping.ino` | Pins, screen, light, touch, sleep. Not compiled |

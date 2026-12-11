@@ -22,6 +22,7 @@ PART_COLOURS = {
     "charger": (58, 122, 92),
     "motor": (185, 182, 171),
     "led": (243, 236, 217),
+    "led_chip": (255, 196, 64),
     "esp32_board": (29, 42, 68),
     "usb_socket": (150, 150, 150),
     "battery": (217, 164, 65),
@@ -126,13 +127,19 @@ def main():
 
     panels = [
         caption(
-            draw([(tub, SHELL), (parts["oled_glass"], PART_COLOURS["oled_glass"])], (0, 0, 1), (0, 1, 0), (42, 92), centre),
+            draw(
+                [(tub, SHELL), (parts["oled_glass"], PART_COLOURS["oled_glass"]), (parts["led_chip"], PART_COLOURS["led_chip"])],
+                (0, 0, 1),
+                (0, 1, 0),
+                (42, 92),
+                centre,
+            ),
             "Front",
         ),
         caption(
             draw(
                 [(tub, SHELL), (lid, LID), (parts["oled_glass"], PART_COLOURS["oled_glass"])]
-                + [(parts["usb_socket"], PART_COLOURS["usb_socket"])],
+                + [(parts["usb_socket"], PART_COLOURS["usb_socket"]), (parts["led_chip"], PART_COLOURS["led_chip"])],
                 (-0.55, 0.5, 1),
                 (0, 1, 0.25),
                 (62, 92),

@@ -4,13 +4,13 @@ line,part,pieces,Rp,price status,same part as Clink,check on arrival
 3,TTP223 touch module,1,1500,Clink's list,yes,Size (CAD assumes 15 x 10.5 mm); works through 1.6 mm of plastic
 4,TP4056 Type-C charger module with protection (6 pads),1,6000,Clink's list,yes,Six pads; change the programming resistor before a battery is connected (BUILD.md)
 5,INMP441 I2S microphone breakout,1,30000,estimate (not looked up),no,Round board about 14 mm; sound hole in the middle of the bare side; 6 pads: SCK WS SD L/R VDD GND
-6,WS2812B light on a 10 mm round board,1,3000,estimate (not looked up),no,Works at 3.3 V (most do; if it stays dark it needs 5 V data levels)
+6,WS2812B light on a 10 mm round board,1,3000,estimate (not looked up),no,"The LED is 5 x 5 mm, in the middle of its board (it stands in a 5.4 mm window); works at 3.3 V"
 7,LiPo 603040 3.7 V about 800 mAh with protection board,1,55000,estimate (not looked up),no,"Measure it: the bay takes 31 x 42 x 6.5 mm; 3.6 to 4.2 V on arrival; not swollen"
 8,"Coin vibration motor 1027, 3 V",1,6000,Clink's list (estimate there),yes,
 9,"S8050 NPN, 2 x 1N5817, resistors 1 k, 10 k, 4.7 k, 2 x 220 k",1,4000,estimate,partly,4.7 k is the charger's new programming resistor; the two 220 k read the battery voltage
-10,"M2 x 8 countersunk self-tapping screws",2,1000,estimate,yes,
+10,"M2 x 8 countersunk machine screws and M2 hex nuts (4.0 mm across flats, 1.6 mm thick)",2,1500,estimate,no,"Machine screws, not self-tapping: cured resin cracks around a thread-cutting screw"
 11,"30 AWG silicone wire, 1 mm foam tape, solder, a 5 mm dust mesh sticker",1,4000,estimate,partly,
-12,"PETG, translucent, about 25 g",1,6000,estimate (own printer),no,The CAD's volume is 19.5 cm3
+12,"Resin for the Formlabs Form 3+, 19.4 mL for the two parts before supports",1,0,not priced (his own printer and resin),no,"Clink's job on the same printer came to 1.87 times its parts once supports and rafts were added"
 13,Strap or small carabiner for the 7 mm hole,1,5000,estimate,no,
-,TOTAL,,197800,"Clink's list Rp 89,800 + estimated Rp 108,000",,
+,TOTAL,,192300,"Clink's list Rp 89,800 + estimated Rp 102,500; resin not priced",,
 ,"Not in the total: postage, tools, and a reference sound level meter or calibrator for the one-time calibration",,,,,

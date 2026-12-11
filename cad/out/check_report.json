@@ -21,10 +21,10 @@
     15.634
   ],
   "volume_cm3": {
-    "tub": 13.076,
-    "lid": 6.468
+    "tub": 12.905,
+    "lid": 6.477
   },
-  "mass_g_petg_1_27": 24.82,
+  "resin_ml_models_only": 19.38,
   "window_mm": [
     23.54,
     14.06
@@ -127,6 +127,18 @@
       "limit": "0 mm3"
     },
     {
+      "name": "led_chip does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "led_chip does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
       "name": "esp32_board does not cut into the tub",
       "pass": true,
       "value": 0.0,
@@ -201,7 +213,7 @@
     {
       "name": "gap: ESP32 board to LED",
       "pass": true,
-      "value": 2.0,
+      "value": 3.4,
       "limit": ">= 0.4 mm"
     },
     {
@@ -219,7 +231,7 @@
     {
       "name": "gap: post to LED",
       "pass": true,
-      "value": 0.898,
+      "value": 0.863,
       "limit": ">= 0.4 mm"
     },
     {
@@ -322,6 +334,30 @@
       "limit": ">= 1.0 mm"
     },
     {
+      "name": "the LED's board covers its window, corner to corner",
+      "pass": true,
+      "value": 1.182,
+      "limit": ">= 1.0 mm of board all round"
+    },
+    {
+      "name": "the LED does not stand proud of the front",
+      "pass": true,
+      "value": 1.6,
+      "limit": "<= 1.6 mm"
+    },
+    {
+      "name": "wall between the light's window and the nearest bar",
+      "pass": true,
+      "value": 3.8,
+      "limit": ">= 1.5 mm"
+    },
+    {
+      "name": "wall between the light's window and the side wall",
+      "pass": true,
+      "value": 1.0,
+      "limit": ">= 0.3 mm beside the board"
+    },
+    {
       "name": "front wall under the mesh recess",
       "pass": true,
       "value": 1.3,
@@ -346,31 +382,141 @@
       "limit": ">= 2.0 mm"
     },
     {
-      "name": "material between pilot hole and cavity",
+      "name": "resin between a nut slot and the rim",
       "pass": true,
-      "value": 4.65,
+      "value": 2.4,
       "limit": ">= 2.0 mm"
     },
     {
-      "name": "material between pilot hole and strap hole",
+      "name": "the screw's tip is past the nut",
       "pass": true,
-      "value": 7.65,
+      "value": 1.8,
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "the hole is deeper than the screw",
+      "pass": true,
+      "value": 0.4,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "the screw hole stops before the front face",
+      "pass": true,
+      "value": 7.2,
       "limit": ">= 3.0 mm"
     },
     {
-      "name": "pilot hole stops before the front face",
+      "name": "lid left under a screw head",
       "pass": true,
-      "value": 5.6,
+      "value": 0.8,
+      "limit": ">= 0.8 mm"
+    },
+    {
+      "name": "resin between a nut slot and the strap hole",
+      "pass": true,
+      "value": 6.4,
+      "limit": ">= 2.0 mm"
+    },
+    {
+      "name": "resin between a nut slot and the outside of the top corner",
+      "pass": true,
+      "value": 3.153,
+      "limit": ">= 2.0 mm"
+    },
+    {
+      "name": "resin above a nut slot, to the top edge",
+      "pass": true,
+      "value": 4.991,
       "limit": ">= 3.0 mm"
+    },
+    {
+      "name": "a nut cannot fall out past the battery",
+      "pass": true,
+      "value": 1.5,
+      "limit": "< 1.6 mm (the nut's thickness)"
     },
     {
       "name": "lid rib overlaps the ESP32 board's edge",
       "pass": true,
       "value": 0.7,
       "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "Form 3+: tub is one solid with no closed hollow (nothing to trap resin)",
+      "pass": true,
+      "value": "1 solid, 1 shell",
+      "limit": "1 solid, 1 shell"
+    },
+    {
+      "name": "Form 3+: tub fits the build volume, turned as it prints",
+      "pass": true,
+      "value": [
+        36.6,
+        78.3,
+        60.4
+      ],
+      "limit": "<= [135.0, 135.0, 175.0] mm"
+    },
+    {
+      "name": "Form 3+: lid is one solid with no closed hollow (nothing to trap resin)",
+      "pass": true,
+      "value": "1 solid, 1 shell",
+      "limit": "1 solid, 1 shell"
+    },
+    {
+      "name": "Form 3+: lid fits the build volume, turned as it prints",
+      "pass": true,
+      "value": [
+        36.6,
+        72.8,
+        51.0
+      ],
+      "limit": "<= [135.0, 135.0, 175.0] mm"
+    },
+    {
+      "name": "Form 3+: thinnest wall",
+      "pass": true,
+      "value": "0.8 (bottom wall outside a nose slot)",
+      "limit": ">= 0.8 mm (the printer's own limit is 0.2)"
+    },
+    {
+      "name": "Form 3+: smallest hole",
+      "pass": true,
+      "value": "1.6 (microphone port)",
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "Form 3+: shallowest engraving",
+      "pass": true,
+      "value": 0.3,
+      "limit": ">= 0.15 mm"
+    },
+    {
+      "name": "Form 3+: narrowest engraving (the touch ring's line)",
+      "pass": true,
+      "value": 1.0,
+      "limit": ">= 0.15 mm"
+    },
+    {
+      "name": "Form 3+: thinnest standing pin (microphone pegs, 2.2 mm tall)",
+      "pass": true,
+      "value": 1.6,
+      "limit": ">= 1.0 mm (the printer's own limit is 0.2 at 7 mm tall)"
+    },
+    {
+      "name": "Form 3+: each screw hole opens into its nut slot, and the slot into the cavity, so both wash out",
+      "pass": true,
+      "value": "slot 4.2 x 1.8 mm",
+      "limit": "open"
+    },
+    {
+      "name": "Form 3+: tightest fit between a printed face and a part",
+      "pass": true,
+      "value": "0.1 (nut in its slot)",
+      "limit": ">= 0.1 mm per side (nothing here moves; Formlabs asks 0.5 for parts that move)"
     }
   ],
-  "passed": 56,
+  "passed": 79,
   "failed": 0,
   "params": {
     "cavity_w": 33.0,
@@ -388,17 +534,21 @@
     "strap_y": 78.2,
     "screw_x": 12.0,
     "screw_y": 77.5,
-    "pilot_d": 1.7,
-    "pilot_depth": 8.0,
+    "screw_len": 8.0,
+    "screw_hole_d": 2.2,
     "clear_d": 2.3,
     "csk_d": 4.2,
-    "csk_depth": 1.0,
+    "csk_depth": 1.2,
+    "nut_af": 4.0,
+    "nut_t": 1.6,
+    "nut_clear": 0.1,
+    "nut_ligament": 2.4,
     "nose_x": 13.0,
     "nose_w": 3.0,
-    "nose_len": 0.8,
-    "nose_t": 1.2,
-    "nose_clear": 0.2,
-    "nose_below_rim": 1.0,
+    "nose_len": 0.75,
+    "nose_t": 1.6,
+    "nose_clear": 0.25,
+    "nose_below_rim": 1.4,
     "oled_pcb_w": 27.3,
     "oled_pcb_h": 27.8,
     "oled_pcb_t": 1.2,
@@ -440,9 +590,12 @@
     "motor_x": 9.5,
     "motor_y": 6.5,
     "led_d": 10.0,
-    "led_t": 3.0,
-    "led_x": 9.5,
-    "led_y": 20.0,
+    "led_t": 1.6,
+    "led_x": 10.5,
+    "led_y": 19.5,
+    "led_chip": 5.0,
+    "led_chip_t": 1.6,
+    "lamp_clear": 0.2,
     "mcu_l": 22.52,
     "mcu_w": 18.0,
     "mcu_pcb_t": 1.0,
@@ -472,6 +625,15 @@
       14.0,
       17.0
     ],
-    "bar_depth": 0.5
+    "bar_depth": 0.5,
+    "bars_through": false,
+    "form3_volume": [
+      145.0,
+      145.0,
+      185.0
+    ],
+    "form3_margin": 5.0,
+    "form3_tilt_x": 145.0,
+    "resin_min_wall": 0.8
   }
 }

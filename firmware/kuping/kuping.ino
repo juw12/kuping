@@ -11,7 +11,8 @@
 //   Haptic coin motor      : GPIO10 -> 1 k -> S8050 base (10 k base to GND), motor on the collector
 //   INMP441 microphone     : SCK -> GPIO4, WS -> GPIO5, SD -> GPIO1, L/R -> GND, GND -> GND,
 //                            VDD -> GPIO21 (the pin powers it, 2.2 mA, so it is off while asleep)
-//   WS2812B light          : DIN -> GPIO20, VDD -> 3V3, GND -> GND
+//   WS2812B light          : DIN -> GPIO20, VDD -> 3V3, GND -> GND (it stands in a window in the
+//                            front and is seen directly, so it is run dim)
 //   Battery voltage        : battery + -> 220 k -> GPIO0 -> 220 k -> GND
 //
 // One pad does everything: tap = next screen, hold 3 s = sleep, hold 8 s on the WEEK screen = new week.
@@ -113,15 +114,15 @@ void goToSleep() {
 void showLight() {
   blinkOn = !blinkOn;
   if (exposure.dosePercent() >= 100.0f && blinkOn) {
-    rgbLedWrite(PIN_LED, 40, 0, 40);                  // the week is used up
+    rgbLedWrite(PIN_LED, 10, 0, 10);                  // the week is used up
     return;
   }
   switch (exposure.zone()) {
     case kuping::ZONE_QUIET: rgbLedWrite(PIN_LED, 0, 0, 0); break;
-    case kuping::ZONE_FINE:  rgbLedWrite(PIN_LED, 0, 12, 0); break;
-    case kuping::ZONE_LOUD:  rgbLedWrite(PIN_LED, 40, 22, 0); break;
-    case kuping::ZONE_PLUG:  rgbLedWrite(PIN_LED, 60, 0, 0); break;
-    case kuping::ZONE_OVER:  rgbLedWrite(PIN_LED, blinkOn ? 90 : 0, 0, 0); break;
+    case kuping::ZONE_FINE:  rgbLedWrite(PIN_LED, 0, 4, 0); break;
+    case kuping::ZONE_LOUD:  rgbLedWrite(PIN_LED, 10, 5, 0); break;
+    case kuping::ZONE_PLUG:  rgbLedWrite(PIN_LED, 16, 0, 0); break;
+    case kuping::ZONE_OVER:  rgbLedWrite(PIN_LED, blinkOn ? 24 : 0, 0, 0); break;
   }
 }
 
@@ -314,7 +315,7 @@ void setup() {
   Wire.begin(PIN_SDA, PIN_SCL);
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     // No screen found: the light shows blue so the fault is visible, and counting goes on.
-    rgbLedWrite(PIN_LED, 0, 0, 40);
+    rgbLedWrite(PIN_LED, 0, 0, 12);
     delay(1500);
   }
   display.clearDisplay();
