@@ -1,16 +1,16 @@
-// Kuping - the firmware's sound arithmetic (KupingCore.h), run on a computer with made-up
+// Earshot - the firmware's sound arithmetic (EarshotCore.h), run on a computer with made-up
 // sound. Prints one JSON report. Build and run it with run_host_test.py.
 #include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
 
-#include "../kuping/KupingCore.h"
+#include "../earshot/EarshotCore.h"
 
-using kuping::Alert;
-using kuping::Block;
-using kuping::Exposure;
-using kuping::Meter;
+using earshot::Alert;
+using earshot::Block;
+using earshot::Exposure;
+using earshot::Meter;
 
 static const double PI = 3.14159265358979323846;
 static const double FULL_SCALE = 8388608.0;  // 2^23
@@ -50,18 +50,18 @@ static double sineLevel(Meter& meter, double frequency, double amplitude, double
   double sumPa2 = 0.0;
   int blocks = 0;
   bool anyClip = false;
-  const uint32_t total = kuping::SAMPLE_RATE * 3 / 2;
+  const uint32_t total = earshot::SAMPLE_RATE * 3 / 2;
   for (uint32_t n = 0; n < total; n++) {
-    const double value = offset + amplitude * std::sin(2.0 * PI * frequency * n / kuping::SAMPLE_RATE);
+    const double value = offset + amplitude * std::sin(2.0 * PI * frequency * n / earshot::SAMPLE_RATE);
     const int32_t sample = (int32_t)std::lround(value);
-    if (meter.feed(sample) && n >= kuping::SAMPLE_RATE / 2) {
+    if (meter.feed(sample) && n >= earshot::SAMPLE_RATE / 2) {
       sumPa2 += meter.block().pa2;
       blocks++;
       anyClip = anyClip || meter.block().clipped;
     }
   }
   if (clipped) *clipped = anyClip;
-  return kuping::levelOf(sumPa2 / blocks);
+  return earshot::levelOf(sumPa2 / blocks);
 }
 
 int main() {
@@ -111,7 +111,7 @@ int main() {
 
   meter.reset();
   bool finite = true;
-  for (uint32_t n = 0; n < kuping::SAMPLE_RATE; n++) {
+  for (uint32_t n = 0; n < earshot::SAMPLE_RATE; n++) {
     if (meter.feed(0)) finite = finite && std::isfinite(meter.block().levelDb) && meter.block().pa2 == 0.0;
   }
   expectTrue("silence gives a number, not an error", finite);
@@ -120,17 +120,17 @@ int main() {
   // WHO-ITU H.870 mode 1: 80 dB for 40 h is 100 %. By equal energy 100 dB uses it in 24 minutes.
   Exposure exposure;
   Block loud;
-  loud.pa2 = kuping::pa2Of(100.0f);
+  loud.pa2 = earshot::pa2Of(100.0f);
   loud.levelDb = 100.0f;
   loud.clipped = false;
   std::vector<int> alerts;
   std::vector<uint32_t> alertSeconds;
   uint32_t leftAtStart = 0;
   for (uint32_t second = 0; second < 24 * 60; second++) {
-    for (int b = 0; b < kuping::BLOCKS_PER_SECOND; b++) exposure.add(loud);
+    for (int b = 0; b < earshot::BLOCKS_PER_SECOND; b++) exposure.add(loud);
     if (second == 0) leftAtStart = exposure.secondsLeft();
     const Alert alert = exposure.takeAlert();
-    if (alert != kuping::ALERT_NONE) {
+    if (alert != earshot::ALERT_NONE) {
       alerts.push_back((int)alert);
       alertSeconds.push_back(second + 1);
     }
@@ -141,37 +141,37 @@ int main() {
   std::vector<int> doseAlerts;
   std::vector<uint32_t> doseSeconds;
   for (size_t i = 0; i < alerts.size(); i++) {
-    if (alerts[i] == kuping::ALERT_VENUE) continue;
+    if (alerts[i] == earshot::ALERT_VENUE) continue;
     doseAlerts.push_back(alerts[i]);
     doseSeconds.push_back(alertSeconds[i]);
   }
   expectTrue("dose alerts in order: half, most, all",
-             doseAlerts.size() == 3 && doseAlerts[0] == kuping::ALERT_HALF && doseAlerts[1] == kuping::ALERT_MOST &&
-                 doseAlerts[2] == kuping::ALERT_ALL);
+             doseAlerts.size() == 3 && doseAlerts[0] == earshot::ALERT_HALF && doseAlerts[1] == earshot::ALERT_MOST &&
+                 doseAlerts[2] == earshot::ALERT_ALL);
   expectNear("half is reached at 12 minutes", doseAlerts.empty() ? 0 : doseSeconds[0], 720.0, 1.0);
   expectNear("80 % is reached at 19.2 minutes", doseAlerts.size() < 2 ? 0 : doseSeconds[1], 1152.0, 1.0);
   expectNear("15-minute average reads 100 dB", exposure.venueDb(), 100.0, 0.01);
   expectNear("loudest second reads 100 dB", exposure.loudestDb(), 100.0, 0.01);
-  expectTrue("100 dB is the earplug zone", exposure.zone() == kuping::ZONE_PLUG);
-  for (int b = 0; b < kuping::BLOCKS_PER_SECOND; b++) exposure.add(loud);
+  expectTrue("100 dB is the earplug zone", exposure.zone() == earshot::ZONE_PLUG);
+  for (int b = 0; b < earshot::BLOCKS_PER_SECOND; b++) exposure.add(loud);
   expectNear("past 100 %, no time is left", exposure.secondsLeft(), 0.0, 0.0);
 
   Exposure fresh;
   Block soft;
-  soft.pa2 = kuping::pa2Of(80.0f);
+  soft.pa2 = earshot::pa2Of(80.0f);
   soft.levelDb = 80.0f;
   soft.clipped = false;
-  for (int b = 0; b < kuping::BLOCKS_PER_SECOND; b++) fresh.add(soft);
+  for (int b = 0; b < earshot::BLOCKS_PER_SECOND; b++) fresh.add(soft);
   expectNear("at 80 dB a fresh week lasts 40 hours", fresh.secondsLeft() / 3600.0, 40.0, 0.01);
-  expectTrue("80 dB is the fine zone", fresh.zone() == kuping::ZONE_FINE);
+  expectTrue("80 dB is the fine zone", fresh.zone() == earshot::ZONE_FINE);
 
   Exposure resumed;
-  resumed.reset(kuping::WEEK_ALLOWANCE_PA2S * 0.6);
+  resumed.reset(earshot::WEEK_ALLOWANCE_PA2S * 0.6);
   for (int second = 0; second < 300; second++) {
-    for (int b = 0; b < kuping::BLOCKS_PER_SECOND; b++) resumed.add(loud);
+    for (int b = 0; b < earshot::BLOCKS_PER_SECOND; b++) resumed.add(loud);
     const Alert alert = resumed.takeAlert();
-    if (alert != kuping::ALERT_NONE) {
-      expectTrue("a week resumed at 60 % alerts next at 80 %, not again at 50 %", alert == kuping::ALERT_MOST);
+    if (alert != earshot::ALERT_NONE) {
+      expectTrue("a week resumed at 60 % alerts next at 80 %, not again at 50 %", alert == earshot::ALERT_MOST);
       break;
     }
   }
@@ -180,18 +180,18 @@ int main() {
   // minute 15; after 15 quiet minutes it alerts again in the next loud stretch.
   Exposure venue;
   Block over;
-  over.pa2 = kuping::pa2Of(101.0f);
+  over.pa2 = earshot::pa2Of(101.0f);
   over.levelDb = 101.0f;
   over.clipped = false;
   Block calm;
-  calm.pa2 = kuping::pa2Of(60.0f);
+  calm.pa2 = earshot::pa2Of(60.0f);
   calm.levelDb = 60.0f;
   calm.clipped = false;
   std::vector<uint32_t> venueSeconds;
   for (uint32_t second = 0; second < 50 * 60; second++) {
     const bool loudNow = second < 20 * 60 || second >= 35 * 60;
-    for (int b = 0; b < kuping::BLOCKS_PER_SECOND; b++) venue.add(loudNow ? over : calm);
-    if (venue.takeAlert() == kuping::ALERT_VENUE) venueSeconds.push_back(second + 1);
+    for (int b = 0; b < earshot::BLOCKS_PER_SECOND; b++) venue.add(loudNow ? over : calm);
+    if (venue.takeAlert() == earshot::ALERT_VENUE) venueSeconds.push_back(second + 1);
   }
   expectNear("venue limit: 101 dB alerts at minute 15", venueSeconds.empty() ? 0 : venueSeconds[0], 900.0, 0.0);
   expectNear("venue limit: one alert per loud stretch, two stretches", (double)venueSeconds.size(), 2.0, 0.0);
@@ -201,17 +201,17 @@ int main() {
              venueSeconds.size() < 2 ? 0 : venueSeconds[1], 47.0 * 60.0, 0.0);
 
   expectTrue("zones: 69.9 quiet, 70 fine, 85 loud, 100 earplugs, ceiling over",
-             kuping::zoneOf(69.9f, false) == kuping::ZONE_QUIET && kuping::zoneOf(70.0f, false) == kuping::ZONE_FINE &&
-                 kuping::zoneOf(85.0f, false) == kuping::ZONE_LOUD && kuping::zoneOf(100.0f, false) == kuping::ZONE_PLUG &&
-                 kuping::zoneOf(90.0f, true) == kuping::ZONE_OVER);
+             earshot::zoneOf(69.9f, false) == earshot::ZONE_QUIET && earshot::zoneOf(70.0f, false) == earshot::ZONE_FINE &&
+                 earshot::zoneOf(85.0f, false) == earshot::ZONE_LOUD && earshot::zoneOf(100.0f, false) == earshot::ZONE_PLUG &&
+                 earshot::zoneOf(90.0f, true) == earshot::ZONE_OVER);
 
   // --- 4. microphone samples all the way to the dose ------------------------------------------
   // A 1 kHz sine at 100 dB (-20 dBFS) for 10 s is 10 / 1440 of the week: 0.694 %.
   Exposure chain;
   meter.reset();
   const double amplitude = FULL_SCALE * std::pow(10.0, -20.0 / 20.0);
-  for (uint32_t n = 0; n < kuping::SAMPLE_RATE * 10; n++) {
-    const int32_t sample = (int32_t)std::lround(amplitude * std::sin(2.0 * PI * 1000.0 * n / kuping::SAMPLE_RATE));
+  for (uint32_t n = 0; n < earshot::SAMPLE_RATE * 10; n++) {
+    const int32_t sample = (int32_t)std::lround(amplitude * std::sin(2.0 * PI * 1000.0 * n / earshot::SAMPLE_RATE));
     if (meter.feed(sample)) chain.add(meter.block());
   }
   expectNear("samples to dose: 10 s of a 100 dB tone is 0.694 % of the week", chain.dosePercent(), 0.6944, 0.01);

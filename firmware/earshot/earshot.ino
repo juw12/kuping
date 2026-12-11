@@ -1,6 +1,6 @@
-// Kuping - firmware for the ESP32-C3 SuperMini.
+// Earshot - firmware for the ESP32-C3 SuperMini.
 //
-// NOT COMPILED YET and never run on a board. The sound arithmetic it calls (KupingCore.h) is
+// NOT COMPILED YET and never run on a board. The sound arithmetic it calls (EarshotCore.h) is
 // tested on a computer; this file, which talks to the pins, is not. Written for ESP32 Arduino
 // core 3.x (ESP_I2S, rgbLedWrite), the core Clink's sketch was compiled with (3.3.13).
 // Libraries: Adafruit SSD1306, Adafruit GFX Library.
@@ -25,7 +25,7 @@
 #include <Wire.h>
 #include <esp_sleep.h>
 
-#include "KupingCore.h"
+#include "EarshotCore.h"
 
 const uint8_t PIN_BATTERY = 0;
 const uint8_t PIN_I2S_SD = 1;
@@ -50,8 +50,8 @@ enum Screen { SCREEN_LIVE, SCREEN_WEEK, SCREEN_PEAK, SCREEN_COUNT };
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
 I2SClass i2s;
 Preferences store;
-kuping::Meter meter;
-kuping::Exposure exposure;
+earshot::Meter meter;
+earshot::Exposure exposure;
 
 int32_t samples[CHUNK];
 Screen screen = SCREEN_LIVE;
@@ -118,20 +118,20 @@ void showLight() {
     return;
   }
   switch (exposure.zone()) {
-    case kuping::ZONE_QUIET: rgbLedWrite(PIN_LED, 0, 0, 0); break;
-    case kuping::ZONE_FINE:  rgbLedWrite(PIN_LED, 0, 4, 0); break;
-    case kuping::ZONE_LOUD:  rgbLedWrite(PIN_LED, 10, 5, 0); break;
-    case kuping::ZONE_PLUG:  rgbLedWrite(PIN_LED, 16, 0, 0); break;
-    case kuping::ZONE_OVER:  rgbLedWrite(PIN_LED, blinkOn ? 24 : 0, 0, 0); break;
+    case earshot::ZONE_QUIET: rgbLedWrite(PIN_LED, 0, 0, 0); break;
+    case earshot::ZONE_FINE:  rgbLedWrite(PIN_LED, 0, 4, 0); break;
+    case earshot::ZONE_LOUD:  rgbLedWrite(PIN_LED, 10, 5, 0); break;
+    case earshot::ZONE_PLUG:  rgbLedWrite(PIN_LED, 16, 0, 0); break;
+    case earshot::ZONE_OVER:  rgbLedWrite(PIN_LED, blinkOn ? 24 : 0, 0, 0); break;
   }
 }
 
 const char* zoneWord() {
   switch (exposure.zone()) {
-    case kuping::ZONE_QUIET: return "QUIET";
-    case kuping::ZONE_FINE:  return "FINE";
-    case kuping::ZONE_LOUD:  return "LOUD";
-    case kuping::ZONE_PLUG:  return "PLUG IN";
+    case earshot::ZONE_QUIET: return "QUIET";
+    case earshot::ZONE_FINE:  return "FINE";
+    case earshot::ZONE_LOUD:  return "LOUD";
+    case earshot::ZONE_PLUG:  return "PLUG IN";
     default:                 return "TOO LOUD";
   }
 }
@@ -219,19 +219,19 @@ void drawScreen() {
 
 void handleAlert() {
   switch (exposure.takeAlert()) {
-    case kuping::ALERT_HALF:
+    case earshot::ALERT_HALF:
       showMessage("HALF USED", 3000);
       buzz(1, 250, 0);
       break;
-    case kuping::ALERT_MOST:
+    case earshot::ALERT_MOST:
       showMessage("80% USED", 3000);
       buzz(2, 250, 150);
       break;
-    case kuping::ALERT_ALL:
+    case earshot::ALERT_ALL:
       showMessage("WEEK USED", 4000);
       buzz(3, 400, 200);
       break;
-    case kuping::ALERT_VENUE:
+    case earshot::ALERT_VENUE:
       showMessage("15 MIN>100", 4000);
       buzz(2, 500, 200);
       break;
@@ -308,7 +308,7 @@ void setup() {
   digitalWrite(PIN_MIC_POWER, HIGH);
   rgbLedWrite(PIN_LED, 0, 0, 0);
 
-  store.begin("kuping", false);
+  store.begin("earshot", false);
   meter.setCalibrationDb(store.getFloat("cal", 0.0f));
   exposure.reset(store.getDouble("dose", 0.0));
 
@@ -323,7 +323,7 @@ void setup() {
 
   delay(100);                                         // the microphone needs 85 ms after power-up
   i2s.setPins(PIN_I2S_SCK, PIN_I2S_WS, -1, PIN_I2S_SD);
-  if (!i2s.begin(I2S_MODE_STD, kuping::SAMPLE_RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT)) {
+  if (!i2s.begin(I2S_MODE_STD, earshot::SAMPLE_RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT)) {
     showMessage("NO MIC", 60000);
     drawScreen();
   }

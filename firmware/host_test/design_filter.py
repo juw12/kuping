@@ -1,4 +1,4 @@
-"""Kuping - where the A-weighting numbers in KupingCore.h come from.
+"""Earshot - where the A-weighting numbers in EarshotCore.h come from.
 
     python3 firmware/host_test/design_filter.py
 

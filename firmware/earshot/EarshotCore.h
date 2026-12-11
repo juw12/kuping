@@ -1,4 +1,4 @@
-// Kuping - the sound arithmetic. No Arduino, no pins, no clock of its own: the sketch and the
+// Earshot - the sound arithmetic. No Arduino, no pins, no clock of its own: the sketch and the
 // host test on a computer both compile this one file, so what is tested is what runs.
 //
 // What it does with the microphone's samples (48,000 a second, 24 bit):
@@ -12,13 +12,13 @@
 //
 // Microphone: INMP441. Its datasheet gives -26 dBFS for 94 dB SPL (minimum -29, maximum -23),
 // so a full-scale sine is 120 dB SPL and one unit can read 3 dB off until it is calibrated.
-#ifndef KUPING_CORE_H
-#define KUPING_CORE_H
+#ifndef EARSHOT_CORE_H
+#define EARSHOT_CORE_H
 
 #include <math.h>
 #include <stdint.h>
 
-namespace kuping {
+namespace earshot {
 
 const uint32_t SAMPLE_RATE = 48000;
 const uint32_t BLOCK_SAMPLES = 6000;           // 125 ms
@@ -311,6 +311,6 @@ class Exposure {
   float nextDoseAlertPercent_;
 };
 
-}  // namespace kuping
+}  // namespace earshot
 
 #endif

@@ -1,4 +1,4 @@
-"""Kuping - pictures of the shell, drawn from the STL files that build_shell.py writes.
+"""Earshot - pictures of the shell, drawn from the STL files that build_shell.py writes.
 
     python render_views.py        -> out/views.png
 
@@ -116,8 +116,8 @@ def caption(picture, text):
 
 
 def main():
-    tub = read_stl(OUT / "kuping_tub_print.stl")
-    lid = read_stl(OUT / "kuping_lid_in_place.stl")
+    tub = read_stl(OUT / "earshot_tub_print.stl")
+    lid = read_stl(OUT / "earshot_lid_in_place.stl")
     parts = {name: read_stl(OUT / f"part_{name}.stl") for name in PART_COLOURS}
     all_parts = [(parts[name], PART_COLOURS[name]) for name in parts]
     front_layer = [

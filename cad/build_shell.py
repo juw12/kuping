@@ -1,4 +1,4 @@
-"""Kuping - parametric shell (OpenCascade through OCP), built the way Clink's shell is.
+"""Earshot - parametric shell (OpenCascade through OCP), built the way Clink's shell is.
 
 Run:  python build_shell.py        -> STEP + STL + check report in ./out
 Axes: X = width, Y = up, Z = depth. Z = 0 is the front face (the print-bed side of the tub).
@@ -779,20 +779,20 @@ def main():
 
     out = Path(__file__).resolve().parent / "out"
     out.mkdir(exist_ok=True)
-    write_step(tub, out / "kuping_tub.step")
-    write_step(lid, out / "kuping_lid.step")
-    write_step(compound([tub, lid] + list(parts.values())), out / "kuping_assembly.step")
-    write_stl(tub, out / "kuping_tub_print.stl")
+    write_step(tub, out / "earshot_tub.step")
+    write_step(lid, out / "earshot_lid.step")
+    write_step(compound([tub, lid] + list(parts.values())), out / "earshot_assembly.step")
+    write_stl(tub, out / "earshot_tub_print.stl")
     # the lid prints with its outside on the bed: turn it over about X
     turn = gp_Trsf()
     turn.SetRotation(gp_Ax1(gp_Pnt(0, 0, d["depth"]), gp_Dir(1, 0, 0)), math.pi)
     lower = gp_Trsf()
     lower.SetTranslation(gp_Vec(0, 0, -d["depth"]))
-    write_stl(moved(moved(lid, turn), lower), out / "kuping_lid_print.stl")
-    write_stl(lid, out / "kuping_lid_in_place.stl")
+    write_stl(moved(moved(lid, turn), lower), out / "earshot_lid_print.stl")
+    write_stl(lid, out / "earshot_lid_in_place.stl")
     # the same two parts already turned the way Clink's Form 3+ job printed: inside to the platform, 35 deg tilt
-    write_stl(turned_for_form3(tub, d), out / "kuping_tub_form3.stl")
-    write_stl(turned_for_form3(moved(moved(lid, turn), lower), d), out / "kuping_lid_form3.stl")
+    write_stl(turned_for_form3(tub, d), out / "earshot_tub_form3.stl")
+    write_stl(turned_for_form3(moved(moved(lid, turn), lower), d), out / "earshot_lid_form3.stl")
     for name, shape in parts.items():
         write_stl(shape, out / f"part_{name}.stl")
 

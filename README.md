@@ -1,4 +1,4 @@
-# Kuping (working name)
+# Earshot (working name)
 
 A tag for a bag strap or a belt loop, 36.6 x 86.8 x 15.6 mm, that shows how loud it is and how much of your
 week's safe sound you have used. Built on Clink's parts plus one microphone and one light. For concerts,
@@ -19,7 +19,10 @@ What it does, as designed:
 - **A buzz you feel in a crowd** at 50 %, 80 % and 100 % of the week, and when the last 15 minutes averaged 100 dB.
 - One touch pad: tap for the next screen, hold 3 s to sleep, hold 8 s on the WEEK screen for a new week.
 
-"Kuping" is Indonesian for ear. It is a working name; nobody has looked for trademarks.
+Earshot is a working name: the tag keeps count of what comes within earshot. A search on 11 Dec 2026 (through a
+search tool) found no sound-level wearable or hearing product called Earshot; there is a phone service of that
+name that listens for alarms and doorbells at home. That was a look, not a clearance. It was called Kuping
+until that day.
 
 ## Read this first: what is not proven
 
@@ -27,9 +30,9 @@ What it does, as designed:
 - **Drawn for the Form 3+, not yet through PreForm.** The shell passes this project's own checks against
   Formlabs' published design numbers. PreForm, which decides supports and finds suction cups, has not seen it:
   PreForm is not on the computer this was drawn on. Until it has, "printable" is a claim, not a result.
-- **The sketch is not compiled.** `firmware/kuping/kuping.ino` was written for ESP32 Arduino core 3.x and has
+- **The sketch is not compiled.** `firmware/earshot/earshot.ino` was written for ESP32 Arduino core 3.x and has
   never been through a compiler. This computer has no Arduino tools. What is tested is the arithmetic it calls
-  (`KupingCore.h`), on a computer, with made-up sound.
+  (`EarshotCore.h`), on a computer, with made-up sound.
 - **One unit can read 3 dB off.** The microphone's datasheet gives its sensitivity as -26 dBFS with a minimum
   of -29 and a maximum of -23. Three dB is a factor of two in dose. Each tag needs one comparison with a real
   sound level meter (`cal` over USB) before its numbers mean much.
@@ -136,7 +139,7 @@ Clink's shell is. No CAD program is installed on this computer, so nobody has op
 
 ## Build notes
 
-Wiring is at the top of `firmware/kuping/kuping.ino`. Power is Clink's circuit without the slide switch: the
+Wiring is at the top of `firmware/earshot/earshot.ino`. Power is Clink's circuit without the slide switch: the
 tag sleeps instead (hold 3 s), and wakes on a touch.
 
 - **Change the charger's resistor before a battery goes on.** The TP4056 module ships set to 1 A. Fit 4.7 k
@@ -146,7 +149,7 @@ tag sleeps instead (hold 3 s), and wakes on a touch.
   the hole as a seal.
 - The light's board is glued face-down over its window, the LED standing in the window.
 - The motor, the charger and the touch pad lie on the front wall on foam tape.
-- **Print (Form 3+).** Load `cad/out/kuping_tub_form3.stl` and `cad/out/kuping_lid_form3.stl`. They are already
+- **Print (Form 3+).** Load `cad/out/earshot_tub_form3.stl` and `cad/out/earshot_lid_form3.stl`. They are already
   turned the way Clink's job passed PreForm's four checks on this printer: inside to the platform, tilted
   35 degrees (X = 145 on the files as drawn). Automatic supports, then "layout all". That turn is copied from
   Clink's job; it has not been tried on these two parts. Loaded open side up, a tub is a suction cup.
@@ -163,14 +166,14 @@ Battery (estimates): about 40 mA awake, so about 16 h on 640 usable mAh; about 0
 | File | What it is |
 |---|---|
 | `cad/build_shell.py` | The shell, from one table of sizes; writes `cad/out/` and the check report |
-| `cad/out/kuping_tub.step`, `cad/out/kuping_lid.step` | The two printed parts |
-| `cad/out/kuping_assembly.step` | Both, with blocks the size of the bought parts |
-| `cad/out/kuping_tub_form3.stl`, `cad/out/kuping_lid_form3.stl` | The same two parts, turned for the Form 3+ |
-| `cad/out/kuping_tub_print.stl`, `cad/out/kuping_lid_print.stl` | The same two parts lying flat |
+| `cad/out/earshot_tub.step`, `cad/out/earshot_lid.step` | The two printed parts |
+| `cad/out/earshot_assembly.step` | Both, with blocks the size of the bought parts |
+| `cad/out/earshot_tub_form3.stl`, `cad/out/earshot_lid_form3.stl` | The same two parts, turned for the Form 3+ |
+| `cad/out/earshot_tub_print.stl`, `cad/out/earshot_lid_print.stl` | The same two parts lying flat |
 | `cad/render_views.py` | Draws `cad/out/views.png` from the STL files |
-| `firmware/kuping/KupingCore.h` | A-weighting, level, dose, alerts; no Arduino in it |
-| `firmware/kuping/kuping.ino` | Pins, screen, light, touch, sleep. Not compiled |
-| `firmware/host_test/` | The checks of `KupingCore.h` and their report |
+| `firmware/earshot/EarshotCore.h` | A-weighting, level, dose, alerts; no Arduino in it |
+| `firmware/earshot/earshot.ino` | Pins, screen, light, touch, sleep. Not compiled |
+| `firmware/host_test/` | The checks of `EarshotCore.h` and their report |
 | `docs/parts.csv` | Parts and prices; which prices are estimates |
 
 ## Licence

@@ -1,9 +1,9 @@
-"""Kuping - build the firmware's sound arithmetic for this computer and run it on made-up sound.
+"""Earshot - build the firmware's sound arithmetic for this computer and run it on made-up sound.
 
     python3 firmware/host_test/run_host_test.py
 
 Needs a C++ compiler (clang++ or g++). Writes out/host_test_report.json, prints every check,
-and exits 1 when one fails. This tests KupingCore.h, the file the sketch compiles too. It does
+and exits 1 when one fails. This tests EarshotCore.h, the file the sketch compiles too. It does
 not test a microphone, a board or a shell.
 """
 import json
