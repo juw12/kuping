@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.DS_Store
+firmware/host_test/out/core_host

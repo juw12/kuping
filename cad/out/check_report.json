@@ -1,0 +1,477 @@
+{
+  "size_mm": {
+    "width": 36.6,
+    "height": 86.8,
+    "depth": 15.6
+  },
+  "tub_bbox": [
+    -18.345,
+    -1.845,
+    -0.045,
+    18.345,
+    85.045,
+    13.645
+  ],
+  "lid_bbox": [
+    -18.334,
+    -1.834,
+    6.866,
+    18.334,
+    85.034,
+    15.634
+  ],
+  "volume_cm3": {
+    "tub": 13.076,
+    "lid": 6.468
+  },
+  "mass_g_petg_1_27": 24.82,
+  "window_mm": [
+    23.54,
+    14.06
+  ],
+  "checks": [
+    {
+      "name": "tub is a valid solid",
+      "pass": true,
+      "value": "valid",
+      "limit": "valid"
+    },
+    {
+      "name": "lid is a valid solid",
+      "pass": true,
+      "value": "valid",
+      "limit": "valid"
+    },
+    {
+      "name": "oled_glass does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "oled_glass does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "oled_board does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "oled_board does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "microphone does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "microphone does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "touch_pad does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "touch_pad does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "charger does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "charger does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "motor does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "motor does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "led does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "led does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "esp32_board does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "esp32_board does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "usb_socket does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "usb_socket does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "battery does not cut into the tub",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "battery does not cut into the lid",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "no two bought parts overlap",
+      "pass": true,
+      "value": "none",
+      "limit": "0 mm3"
+    },
+    {
+      "name": "gap: battery to lid",
+      "pass": true,
+      "value": 0.3,
+      "limit": ">= 0.2 mm"
+    },
+    {
+      "name": "gap: battery to OLED board",
+      "pass": true,
+      "value": 1.3,
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "gap: battery to microphone",
+      "pass": true,
+      "value": 2.4,
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "gap: battery to touch pad",
+      "pass": true,
+      "value": 3.0,
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "gap: ESP32 board to charger",
+      "pass": true,
+      "value": 0.5,
+      "limit": ">= 0.4 mm"
+    },
+    {
+      "name": "gap: ESP32 board to LED",
+      "pass": true,
+      "value": 2.0,
+      "limit": ">= 0.4 mm"
+    },
+    {
+      "name": "gap: USB socket to lid",
+      "pass": true,
+      "value": 2.74,
+      "limit": ">= 1.0 mm"
+    },
+    {
+      "name": "gap: post to motor",
+      "pass": true,
+      "value": 0.898,
+      "limit": ">= 0.4 mm"
+    },
+    {
+      "name": "gap: post to LED",
+      "pass": true,
+      "value": 0.898,
+      "limit": ">= 0.4 mm"
+    },
+    {
+      "name": "gap: microphone to OLED stop",
+      "pass": true,
+      "value": 0.65,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "gap: microphone to left wall",
+      "pass": true,
+      "value": 0.3,
+      "limit": ">= 0.2 mm"
+    },
+    {
+      "name": "gap: charger corner to the rounded corner of the cavity",
+      "pass": true,
+      "value": 0.231,
+      "limit": ">= 0.15 mm"
+    },
+    {
+      "name": "gap: charger to the microphone pegs above it",
+      "pass": true,
+      "value": 1.858,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "gap: charger to the wall on its left",
+      "pass": true,
+      "value": 0.8,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "gap: charger to the bottom wall",
+      "pass": true,
+      "value": 0.7,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "gap: microphone to its pegs",
+      "pass": true,
+      "value": 0.2,
+      "limit": ">= 0.15 mm"
+    },
+    {
+      "name": "gap: touch pad to the microphone pegs",
+      "pass": true,
+      "value": 2.772,
+      "limit": ">= 0.5 mm"
+    },
+    {
+      "name": "gap: lid to tub (noses in their slots)",
+      "pass": true,
+      "value": 0.0,
+      "limit": ">= 0.0 mm"
+    },
+    {
+      "name": "lid and tub share no volume",
+      "pass": true,
+      "value": 0.0,
+      "limit": "0 mm3"
+    },
+    {
+      "name": "USB mouth: gap each side of the socket",
+      "pass": true,
+      "value": 0.33,
+      "limit": ">= 0.3 mm"
+    },
+    {
+      "name": "USB mouth: wall left up to the rim",
+      "pass": true,
+      "value": 2.41,
+      "limit": ">= 2.0 mm"
+    },
+    {
+      "name": "USB socket mouth reaches into the wall",
+      "pass": true,
+      "value": 0.9,
+      "limit": "> 0.5 mm"
+    },
+    {
+      "name": "USB mouth sits this far inside the outer face",
+      "pass": true,
+      "value": 0.9,
+      "limit": "<= 1.2 mm (a plug reaches)"
+    },
+    {
+      "name": "window is smaller than the glass, so the glass rests on the wall",
+      "pass": true,
+      "value": [
+        23.54,
+        14.06
+      ],
+      "limit": "inside 26.7 x 19.26"
+    },
+    {
+      "name": "front wall under the bars",
+      "pass": true,
+      "value": 1.1,
+      "limit": ">= 1.0 mm"
+    },
+    {
+      "name": "front wall under the mesh recess",
+      "pass": true,
+      "value": 1.3,
+      "limit": ">= 1.2 mm"
+    },
+    {
+      "name": "bottom wall left outside a nose slot",
+      "pass": true,
+      "value": 0.8,
+      "limit": ">= 0.8 mm"
+    },
+    {
+      "name": "material above the strap hole",
+      "pass": true,
+      "value": 3.3,
+      "limit": ">= 3.0 mm"
+    },
+    {
+      "name": "material between strap hole and cavity",
+      "pass": true,
+      "value": 2.7,
+      "limit": ">= 2.0 mm"
+    },
+    {
+      "name": "material between pilot hole and cavity",
+      "pass": true,
+      "value": 4.65,
+      "limit": ">= 2.0 mm"
+    },
+    {
+      "name": "material between pilot hole and strap hole",
+      "pass": true,
+      "value": 7.65,
+      "limit": ">= 3.0 mm"
+    },
+    {
+      "name": "pilot hole stops before the front face",
+      "pass": true,
+      "value": 5.6,
+      "limit": ">= 3.0 mm"
+    },
+    {
+      "name": "lid rib overlaps the ESP32 board's edge",
+      "pass": true,
+      "value": 0.7,
+      "limit": ">= 0.5 mm"
+    }
+  ],
+  "passed": 56,
+  "failed": 0,
+  "params": {
+    "cavity_w": 33.0,
+    "cavity_h": 72.0,
+    "cavity_r": 2.0,
+    "wall": 1.8,
+    "front_t": 1.6,
+    "lid_t": 2.0,
+    "depth": 15.6,
+    "top_band": 13.0,
+    "top_r": 8.0,
+    "front_chamfer": 1.0,
+    "lid_chamfer": 0.8,
+    "strap_d": 7.0,
+    "strap_y": 78.2,
+    "screw_x": 12.0,
+    "screw_y": 77.5,
+    "pilot_d": 1.7,
+    "pilot_depth": 8.0,
+    "clear_d": 2.3,
+    "csk_d": 4.2,
+    "csk_depth": 1.0,
+    "nose_x": 13.0,
+    "nose_w": 3.0,
+    "nose_len": 0.8,
+    "nose_t": 1.2,
+    "nose_clear": 0.2,
+    "nose_below_rim": 1.0,
+    "oled_pcb_w": 27.3,
+    "oled_pcb_h": 27.8,
+    "oled_pcb_t": 1.2,
+    "oled_glass_w": 26.7,
+    "oled_glass_h": 19.26,
+    "oled_glass_t": 1.5,
+    "oled_back": 1.2,
+    "oled_aa_w": 21.74,
+    "oled_aa_h": 10.86,
+    "oled_aa_offset_y": 2.0,
+    "oled_clear": 0.25,
+    "oled_y": 57.5,
+    "window_margin_x": 0.9,
+    "window_margin_y": 1.6,
+    "mic_d": 14.0,
+    "mic_pcb_t": 1.6,
+    "mic_parts": 1.2,
+    "mic_x": -9.2,
+    "mic_y": 34.5,
+    "mic_port_d": 1.6,
+    "mic_mesh_d": 5.0,
+    "mic_mesh_depth": 0.3,
+    "mic_peg_d": 1.6,
+    "mic_peg_angle": 50.0,
+    "touch_w": 15.0,
+    "touch_h": 10.5,
+    "touch_t": 2.2,
+    "touch_x": 8.0,
+    "touch_y": 35.0,
+    "touch_mark_d": 9.0,
+    "touch_mark_depth": 0.3,
+    "chg_w": 17.0,
+    "chg_h": 26.0,
+    "chg_t": 4.5,
+    "chg_x": -7.2,
+    "chg_y": 13.7,
+    "motor_d": 10.0,
+    "motor_t": 2.7,
+    "motor_x": 9.5,
+    "motor_y": 6.5,
+    "led_d": 10.0,
+    "led_t": 3.0,
+    "led_x": 9.5,
+    "led_y": 20.0,
+    "mcu_l": 22.52,
+    "mcu_w": 18.0,
+    "mcu_pcb_t": 1.0,
+    "mcu_z": 6.6,
+    "usb_w": 8.94,
+    "usb_h": 3.26,
+    "usb_overhang": 1.0,
+    "usb_clear": 0.33,
+    "post_d": 2.6,
+    "post_x": 7.0,
+    "post_y": 13.25,
+    "bat_w": 31.0,
+    "bat_h": 42.0,
+    "bat_t": 6.5,
+    "bat_y0": 28.5,
+    "bat_gap_lid": 0.3,
+    "rib_t": 1.2,
+    "mcu_rib_half_w": 9.0,
+    "bat_rib_half_w": 12.0,
+    "bar_w": 2.4,
+    "bar_gap": 1.8,
+    "bar_base_y": 5.0,
+    "bar_heights": [
+      5.0,
+      8.0,
+      11.0,
+      14.0,
+      17.0
+    ],
+    "bar_depth": 0.5
+  }
+}

@@ -1,0 +1,143 @@
+# Kuping (working name)
+
+A tag for a bag strap or a belt loop, 36.6 x 86.8 x 15.6 mm, that shows how loud it is and how much of your
+week's safe sound you have used. Built on Clink's parts plus one microphone and one light. For concerts,
+festivals, clubs, sound horeg, and anyone who stands near speakers.
+
+A design only: it has never been built. Printable shell, firmware, parts list.
+
+![The shell: front, closed, open with the front layer of parts, open with all parts, the lid's inside](cad/out/views.png)
+
+What it does, as designed:
+
+- **A big number**: the sound level now, in dB(A), once a second.
+- **"24 MIN LEFT"**: how long you can stay at this level before the week's allowance is gone.
+- **A bar that fills**: how much of the week is used. It is kept when the tag sleeps.
+- **A glow through the shell**: off when quiet, green from 70, amber from 85, red from 100, blinking red when the
+  microphone is at its ceiling, blinking violet when the week is used up.
+- **A buzz you feel in a crowd** at 50 %, 80 % and 100 % of the week, and when the last 15 minutes averaged 100 dB.
+- One touch pad: tap for the next screen, hold 3 s to sleep, hold 8 s on the WEEK screen for a new week.
+
+"Kuping" is Indonesian for ear. It is a working name; nobody has looked for trademarks.
+
+## Read this first: what is not proven
+
+- **Never built.** No part has been bought for it, nothing is soldered, nothing is printed.
+- **The sketch is not compiled.** `firmware/kuping/kuping.ino` was written for ESP32 Arduino core 3.x and has
+  never been through a compiler. This computer has no Arduino tools. What is tested is the arithmetic it calls
+  (`KupingCore.h`), on a computer, with made-up sound.
+- **One unit can read 3 dB off.** The microphone's datasheet gives its sensitivity as -26 dBFS with a minimum
+  of -29 and a maximum of -23. Three dB is a factor of two in dose. Each tag needs one comparison with a real
+  sound level meter (`cal` over USB) before its numbers mean much.
+- **The sound port is untested.** A 1.6 mm hole through a 1.6 mm wall in front of the microphone changes what
+  it hears at high frequencies. Nobody has measured by how much.
+- **It tops out at 120 dB.** A full-scale signal from this microphone is 120 dB. Sound horeg is reported at 120
+  to 135 dB. Above the ceiling the tag shows "120+" and counts 120, which is too little. At that level the week
+  is gone in 14 seconds anyway.
+- **It is not a measuring instrument.** No class of IEC 61672 is claimed. A class covers the whole instrument,
+  microphone included.
+- **It measures where the tag hangs**, not at your ear. In a bag or under a jacket it reads low.
+- **Battery life is an estimate** (about 16 h awake). No current has been measured.
+- **Not for sale.** The ESP32 board is a radio device even with its radio switched off, and may not be sold
+  in Indonesia without a certificate (SDPPI). This one has none.
+
+## Why this
+
+- Between 0.67 and 1.35 billion people aged 12 to 34 are at risk of hearing loss from unsafe listening
+  (Dillard et al., BMJ Global Health 2022; read through a search tool on 11 Dec 2026). The loss is permanent,
+  and it is preventable.
+- WHO and ITU give a weekly allowance: 80 dB(A) for 40 hours, 1.6 Pa2h (H.870, mode 1). By equal energy that is:
+
+| Level | The week's allowance lasts |
+|---|---|
+| 85 dB(A) | 12.6 hours |
+| 90 dB(A) | 4 hours |
+| 95 dB(A) | 76 minutes |
+| 100 dB(A) | 24 minutes |
+| 105 dB(A) | 7.6 minutes |
+| 110 dB(A) | 2.4 minutes |
+| 120 dB(A) | 14 seconds |
+
+- WHO's standard for venues and events (2022) puts the limit at 100 dB LAeq over 15 minutes. The tag keeps
+  that average too.
+- Concerts and festivals run at 90 to 120 dB(A). Sound horeg trucks in East Java are reported at 120 to 135 dB;
+  the province's rule of 6 Aug 2025 caps a standing system at 120 dB(A) (Channel News Asia, 21 Sep 2025,
+  through a search tool).
+
+Nobody can feel "24 minutes left". The number on the screen is the part people show each other. The minutes
+left are the part that helps.
+
+## How this differs
+
+| | What it is | Shows the dose | How this was read |
+|---|---|---|---|
+| Apple Watch, Noise | A watch app | Yes, with alerts | General knowledge, not checked today |
+| NIOSH Sound Level Meter | Free app, iPhone only | Yes | A search tool, 11 Dec 2026 |
+| A handheld dB meter | A tool with a number | No | General knowledge, not checked today |
+| [esp32-i2s-slm](https://github.com/ikostoski/esp32-i2s-slm) | Open firmware for an ESP32 and the same microphone, GPL-3 | No: levels only | A search tool; its code was not read and none of it is used here |
+| **This design** | A tag you clip on, about Rp 197,800 in parts | Yes, and the minutes left | |
+
+The search found no open hardware tag that shows a dose. That is one search, not proof that none exists.
+An Apple Watch does more and is proven. This is for people who do not have one.
+
+## What was checked
+
+**The firmware's arithmetic** (`python3 firmware/host_test/run_host_test.py`, 11 Dec 2026): 27 of 27 checks, 0
+compiler warnings, Apple clang 17.
+
+- A-weighting against the formula of IEC 61672-1: within 0.23 dB from 20 Hz to 10 kHz. Above that the filter
+  falls away faster than the standard (-1.3 dB at 12.5 kHz, -4.7 dB at 16 kHz); the microphone is specified to 15 kHz.
+- A 1 kHz tone at the datasheet's -26 dBFS reads 94.0 dB; full scale reads 120.0 and is flagged.
+- 24 minutes at 100 dB make 100 % of the week; 80 dB lasts 40 hours.
+- Alerts come at 50 %, 80 %, 100 %, and at minute 15 of a stretch over 100 dB.
+- Microphone samples through to the dose: 10 s of a 100 dB tone is 0.694 % of the week.
+
+The filters use whole numbers only, because the ESP32-C3 has no floating-point unit.
+
+**The shell** (`python cad/build_shell.py`, 11 Dec 2026): 56 of 56 checks.
+
+- Both printed parts are valid solids. No bought part cuts into the shell, and no two parts overlap.
+- Gaps: battery to lid 0.3 mm, battery to screen board 1.3 mm, ESP32 board to charger 0.5 mm, USB socket 0.33 mm each side.
+- Walls: 1.1 mm under the bars, 3.3 mm above the strap hole, 0.8 mm outside the lid's nose slots.
+- Changed one size at a time and rebuilt (thinner cell, thicker wall, larger strap hole): the model rebuilds,
+  and the check that should object does.
+
+Six part sizes are assumed, not measured, and are marked so in `PARAMS`: the microphone board, the touch pad,
+the light, the battery, the back of the screen and the USB socket's overhang.
+
+Shell: 19.5 cm3, about 25 g in PETG. Built with OpenCascade from a script, the way Clink's shell is. No CAD
+program is installed on this computer, so nobody has opened the STEP files in one.
+
+## Build notes
+
+Wiring is at the top of `firmware/kuping/kuping.ino`. Power is Clink's circuit without the slide switch: the
+tag sleeps instead (hold 3 s), and wakes on a touch.
+
+- **Change the charger's resistor before a battery goes on.** The TP4056 module ships set to 1 A. Fit 4.7 k
+  for about 255 mA, which suits an 800 mAh cell. With Clink's 250 mAh cell use 10 k (130 mA). Clink's
+  `BUILD.md`, section 3, has the steps.
+- The microphone's bare side faces the front wall, its hole over the port, with a ring of foam tape around
+  the hole as a seal. The light faces the front wall too.
+- Print the tub front-face down and the lid outside down, in translucent PETG so the light shows through.
+- Hook the lid's two noses under the bottom wall, swing it shut, fasten two M2 x 8 screws by the strap hole.
+- Calibrate once: beside a sound level meter in steady noise, read both, and type `cal` with the difference.
+
+Battery (estimates): about 40 mA awake, so about 16 h on 640 usable mAh; about 0.3 mA asleep.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `cad/build_shell.py` | The shell, from one table of sizes; writes `cad/out/` and the check report |
+| `cad/out/kuping_tub.step`, `cad/out/kuping_lid.step` | The two printed parts |
+| `cad/out/kuping_assembly.step` | Both, with blocks the size of the bought parts |
+| `cad/out/kuping_tub_print.stl`, `cad/out/kuping_lid_print.stl` | The same two parts, turned for the printer |
+| `cad/render_views.py` | Draws `cad/out/views.png` from the STL files |
+| `firmware/kuping/KupingCore.h` | A-weighting, level, dose, alerts; no Arduino in it |
+| `firmware/kuping/kuping.ino` | Pins, screen, light, touch, sleep. Not compiled |
+| `firmware/host_test/` | The checks of `KupingCore.h` and their report |
+| `docs/parts.csv` | Parts and prices; which prices are estimates |
+
+## Licence
+
+MIT.

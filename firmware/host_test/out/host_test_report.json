@@ -1,0 +1,352 @@
+{
+  "checks": [
+    {
+      "name": "A-weighting: worst difference from the standard, 20 Hz to 10 kHz, in dB",
+      "pass": true,
+      "got": 0.23208,
+      "wanted": "0 +/- 0.3"
+    },
+    {
+      "name": "1 kHz at -26 dBFS reads 94 dB (the datasheet's sensitivity)",
+      "pass": true,
+      "got": 94,
+      "wanted": "94 +/- 0.05"
+    },
+    {
+      "name": "94 dB is not flagged as over the ceiling",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "a full-scale 1 kHz sine reads 120 dB",
+      "pass": true,
+      "got": 120,
+      "wanted": "120 +/- 0.05"
+    },
+    {
+      "name": "and is flagged as over the ceiling",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "1 kHz at -80 dBFS reads 40 dB",
+      "pass": true,
+      "got": 40,
+      "wanted": "40 +/- 0.1"
+    },
+    {
+      "name": "a steady offset on the microphone changes nothing",
+      "pass": true,
+      "got": 113.98,
+      "wanted": "114 +/- 0.02"
+    },
+    {
+      "name": "calibration of +2 dB reads 96 dB",
+      "pass": true,
+      "got": 96,
+      "wanted": "96 +/- 0.05"
+    },
+    {
+      "name": "silence gives a number, not an error",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "24 minutes at 100 dB use 100 % of the week",
+      "pass": true,
+      "got": 100,
+      "wanted": "100 +/- 0.05"
+    },
+    {
+      "name": "after 1 s at 100 dB, 1439 s are left",
+      "pass": true,
+      "got": 1439,
+      "wanted": "1439 +/- 1"
+    },
+    {
+      "name": "dose alerts in order: half, most, all",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "half is reached at 12 minutes",
+      "pass": true,
+      "got": 720,
+      "wanted": "720 +/- 1"
+    },
+    {
+      "name": "80 % is reached at 19.2 minutes",
+      "pass": true,
+      "got": 1152,
+      "wanted": "1152 +/- 1"
+    },
+    {
+      "name": "15-minute average reads 100 dB",
+      "pass": true,
+      "got": 100,
+      "wanted": "100 +/- 0.01"
+    },
+    {
+      "name": "loudest second reads 100 dB",
+      "pass": true,
+      "got": 100,
+      "wanted": "100 +/- 0.01"
+    },
+    {
+      "name": "100 dB is the earplug zone",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "past 100 %, no time is left",
+      "pass": true,
+      "got": 0,
+      "wanted": "0 +/- 0"
+    },
+    {
+      "name": "at 80 dB a fresh week lasts 40 hours",
+      "pass": true,
+      "got": 40,
+      "wanted": "40 +/- 0.01"
+    },
+    {
+      "name": "80 dB is the fine zone",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "a week resumed at 60 % alerts next at 80 %, not again at 50 %",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "venue limit: 101 dB alerts at minute 15",
+      "pass": true,
+      "got": 900,
+      "wanted": "900 +/- 0"
+    },
+    {
+      "name": "venue limit: one alert per loud stretch, two stretches",
+      "pass": true,
+      "got": 2,
+      "wanted": "2 +/- 0"
+    },
+    {
+      "name": "venue limit: the second alert comes once the 15-minute average is back at 100 dB (minute 47)",
+      "pass": true,
+      "got": 2820,
+      "wanted": "2820 +/- 0"
+    },
+    {
+      "name": "zones: 69.9 quiet, 70 fine, 85 loud, 100 earplugs, ceiling over",
+      "pass": true,
+      "got": 1,
+      "wanted": "true"
+    },
+    {
+      "name": "samples to dose: 10 s of a 100 dB tone is 0.694 % of the week",
+      "pass": true,
+      "got": 0.69443,
+      "wanted": "0.6944 +/- 0.01"
+    },
+    {
+      "name": "samples to level: that tone reads 100 dB",
+      "pass": true,
+      "got": 100,
+      "wanted": "100 +/- 0.05"
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "a_weighting": [
+    {
+      "hz": 20,
+      "standard": -50.39,
+      "filter": -50.41,
+      "difference": -0.02
+    },
+    {
+      "hz": 25,
+      "standard": -44.82,
+      "filter": -44.84,
+      "difference": -0.02
+    },
+    {
+      "hz": 31.5,
+      "standard": -39.52,
+      "filter": -39.55,
+      "difference": -0.02
+    },
+    {
+      "hz": 40,
+      "standard": -34.54,
+      "filter": -34.56,
+      "difference": -0.02
+    },
+    {
+      "hz": 50,
+      "standard": -30.27,
+      "filter": -30.29,
+      "difference": -0.02
+    },
+    {
+      "hz": 63,
+      "standard": -26.22,
+      "filter": -26.24,
+      "difference": -0.02
+    },
+    {
+      "hz": 80,
+      "standard": -22.4,
+      "filter": -22.42,
+      "difference": -0.02
+    },
+    {
+      "hz": 100,
+      "standard": -19.14,
+      "filter": -19.16,
+      "difference": -0.02
+    },
+    {
+      "hz": 125,
+      "standard": -16.19,
+      "filter": -16.21,
+      "difference": -0.02
+    },
+    {
+      "hz": 160,
+      "standard": -13.24,
+      "filter": -13.26,
+      "difference": -0.02
+    },
+    {
+      "hz": 200,
+      "standard": -10.85,
+      "filter": -10.87,
+      "difference": -0.02
+    },
+    {
+      "hz": 250,
+      "standard": -8.67,
+      "filter": -8.69,
+      "difference": -0.02
+    },
+    {
+      "hz": 315,
+      "standard": -6.64,
+      "filter": -6.66,
+      "difference": -0.02
+    },
+    {
+      "hz": 400,
+      "standard": -4.77,
+      "filter": -4.79,
+      "difference": -0.02
+    },
+    {
+      "hz": 500,
+      "standard": -3.25,
+      "filter": -3.26,
+      "difference": -0.01
+    },
+    {
+      "hz": 630,
+      "standard": -1.91,
+      "filter": -1.92,
+      "difference": -0.01
+    },
+    {
+      "hz": 800,
+      "standard": -0.79,
+      "filter": -0.8,
+      "difference": -0.01
+    },
+    {
+      "hz": 1000,
+      "standard": 0.0,
+      "filter": 0.0,
+      "difference": 0.0
+    },
+    {
+      "hz": 1250,
+      "standard": 0.58,
+      "filter": 0.58,
+      "difference": 0.01
+    },
+    {
+      "hz": 1600,
+      "standard": 0.99,
+      "filter": 1.01,
+      "difference": 0.02
+    },
+    {
+      "hz": 2000,
+      "standard": 1.2,
+      "filter": 1.24,
+      "difference": 0.04
+    },
+    {
+      "hz": 2500,
+      "standard": 1.27,
+      "filter": 1.34,
+      "difference": 0.07
+    },
+    {
+      "hz": 3150,
+      "standard": 1.2,
+      "filter": 1.3,
+      "difference": 0.1
+    },
+    {
+      "hz": 4000,
+      "standard": 0.96,
+      "filter": 1.12,
+      "difference": 0.15
+    },
+    {
+      "hz": 5000,
+      "standard": 0.55,
+      "filter": 0.76,
+      "difference": 0.2
+    },
+    {
+      "hz": 6300,
+      "standard": -0.12,
+      "filter": 0.12,
+      "difference": 0.23
+    },
+    {
+      "hz": 8000,
+      "standard": -1.15,
+      "filter": -1.0,
+      "difference": 0.15
+    },
+    {
+      "hz": 10000,
+      "standard": -2.49,
+      "filter": -2.72,
+      "difference": -0.23
+    },
+    {
+      "hz": 12500,
+      "standard": -4.25,
+      "filter": -5.57,
+      "difference": -1.32
+    },
+    {
+      "hz": 16000,
+      "standard": -6.71,
+      "filter": -11.35,
+      "difference": -4.65
+    }
+  ],
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "compiler_warnings": 0
+}
