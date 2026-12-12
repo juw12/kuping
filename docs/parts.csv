@@ -1,8 +1,8 @@
 line,part,pieces,Rp,price status,same part as Clink,check on arrival
 1,ESP32-C3 SuperMini,1,43000,Clink's list (linked there; price seen 9 Dec 2026),yes,USB-C mouth overhang past the board edge (CAD assumes 1.0 mm)
-2,"OLED 0.96 inch SSD1306 I2C 128x64, 4 pin",1,33300,Clink's list,yes,Lit-area centre above board centre (CAD assumes 2.0 mm); pin order printed on the board
+2,"OLED 0.96 inch SSD1306 I2C 128x64, 4 pin",1,33300,Clink's list,yes,Lit-area centre above board centre (CAD assumes 2.0 mm); pin order printed on the board; buy it without the pin strip soldered on (1.3 mm behind the board)
 3,TTP223 touch module,1,1500,Clink's list,yes,Size (CAD assumes 15 x 10.5 mm); works through 1.6 mm of plastic
-4,TP4056 Type-C charger module with protection (6 pads),1,6000,Clink's list,yes,Six pads; change the programming resistor before a battery is connected (BUILD.md)
+4,TP4056 Type-C charger module with protection (6 pads),1,6000,Clink's list,yes,Six pads; change the programming resistor before a battery is connected (section 3 of Clink's build guide: https://github.com/juw12/pocket-pet/blob/main/clink/docs/BUILD.md)
 5,INMP441 I2S microphone breakout,1,30000,estimate (not looked up),no,Round board about 14 mm; sound hole in the middle of the bare side; 6 pads: SCK WS SD L/R VDD GND
 6,WS2812B light on a 10 mm round board,1,3000,estimate (not looked up),no,"The LED is 5 x 5 mm, in the middle of its board (it stands in a 5.4 mm window); works at 3.3 V"
 7,LiPo 603040 3.7 V about 800 mAh with protection board,1,55000,estimate (not looked up),no,"Measure it: the bay takes 31 x 42 x 6.5 mm; 3.6 to 4.2 V on arrival; not swollen"

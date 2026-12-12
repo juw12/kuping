@@ -142,11 +142,25 @@ Clink's shell is. No CAD program is installed on this computer, so nobody has op
 ## Build notes
 
 Wiring is at the top of `firmware/earshot/earshot.ino`. Power is Clink's circuit without the slide switch: the
-tag sleeps instead (hold 3 s), and wakes on a touch.
+tag sleeps instead (hold 3 s), and wakes on a touch. Clink is the pocket pet this tag takes its parts from; its
+build guide is at https://github.com/juw12/pocket-pet/blob/main/clink/docs/BUILD.md.
+
+Power wiring, taken from section 4 of that guide with the switch left out. It is a paper design: bench-check it
+before the shell is closed.
+
+    ESP32 5V pin   -> TP4056 IN+           ESP32 GND -> TP4056 IN- and TP4056 OUT-
+    TP4056 B+, B-  -> battery red, black
+    TP4056 OUT+    -> 1N5817 -> ESP32 5V pin    (diode stripe towards the 5V pin)
+    Motor: 3V3 -> motor (+);  motor (-) -> S8050 collector;  S8050 emitter -> GND
+           second 1N5817 across the motor, stripe to 3V3
+
+- **The screen's pins.** There is 1.3 mm between the back of the screen board and the battery. A screen that
+  comes with its pin strip soldered on does not fit: buy one with loose pins, or cut the pins flush and solder
+  the wires to the stubs.
 
 - **Change the charger's resistor before a battery goes on.** The TP4056 module ships set to 1 A. Fit 4.7 k
-  for about 255 mA, which suits an 800 mAh cell. With Clink's 250 mAh cell use 10 k (130 mA). Clink's
-  `BUILD.md`, section 3, has the steps.
+  for about 255 mA, which suits an 800 mAh cell. With Clink's 250 mAh cell use 10 k (130 mA). Section 3 of
+  [Clink's build guide](https://github.com/juw12/pocket-pet/blob/main/clink/docs/BUILD.md) has the steps.
 - The microphone's bare side faces the front wall, its hole over the port, with a ring of foam tape around
   the hole as a seal.
 - The light's board is glued face-down over its window, the LED standing in the window.
