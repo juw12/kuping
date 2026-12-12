@@ -27,11 +27,13 @@ until that day.
 ## Read this first: what is not proven
 
 - **Never built.** No part has been bought for it, nothing is soldered, nothing is printed.
-- **Drawn for the Form 3+, not yet through PreForm.** The shell passes this project's own checks against
-  Formlabs' published design numbers. PreForm, which decides supports and finds suction cups, has not seen it:
-  PreForm is not on the computer this was drawn on. Until it has, "printable" is a claim, not a result.
-- **The sketch is not compiled.** `firmware/earshot/earshot.ino` was written for ESP32 Arduino core 3.x and has
-  never been through a compiler. This computer has no Arduino tools. What is tested is the arithmetic it calls
+- **Through PreForm, not printed.** On 12 Dec 2026 PreForm 3.66 took the two form3 files for the Form 3+ in
+  Rigid 10K V1 at 0.1 mm with automatic supports: its four checks pass (supports, minima, cups, overlap),
+  3 h 41 min, 38.59 mL with supports and rafts (`cad/out/resin_job.json`). That is PreForm's estimate with the
+  printer offline. Nothing was sent to the printer, and where the 188 touchpoints land was not tidied by hand.
+- **The sketch compiles, and has never run.** `firmware/earshot/earshot.ino` went through arduino-cli 1.6.0
+  on 12 Dec 2026 (ESP32 core 3.3.13, esp32c3, USB CDC On Boot on) with no error and no line changed: 1,063,039
+  bytes, 81 % of the program space. No board has been flashed. What is tested is the arithmetic it calls
   (`EarshotCore.h`), on a computer, with made-up sound.
 - **One unit can read 3 dB off.** The microphone's datasheet gives its sensitivity as -26 dBFS with a minimum
   of -29 and a maximum of -23. Three dB is a factor of two in dose. Each tag needs one comparison with a real
@@ -170,9 +172,10 @@ Battery (estimates): about 40 mA awake, so about 16 h on 640 usable mAh; about 0
 | `cad/out/earshot_assembly.step` | Both, with blocks the size of the bought parts |
 | `cad/out/earshot_tub_form3.stl`, `cad/out/earshot_lid_form3.stl` | The same two parts, turned for the Form 3+ |
 | `cad/out/earshot_tub_print.stl`, `cad/out/earshot_lid_print.stl` | The same two parts lying flat |
+| `cad/out/resin_job.json` | What PreForm said about the two form3 files: settings, checks, time, volume |
 | `cad/render_views.py` | Draws `cad/out/views.png` from the STL files |
 | `firmware/earshot/EarshotCore.h` | A-weighting, level, dose, alerts; no Arduino in it |
-| `firmware/earshot/earshot.ino` | Pins, screen, light, touch, sleep. Not compiled |
+| `firmware/earshot/earshot.ino` | Pins, screen, light, touch, sleep. Compiles; never run on a board |
 | `firmware/host_test/` | The checks of `EarshotCore.h` and their report |
 | `docs/parts.csv` | Parts and prices; which prices are estimates |
 

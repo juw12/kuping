@@ -1,8 +1,8 @@
 // Earshot - firmware for the ESP32-C3 SuperMini.
 //
-// NOT COMPILED YET and never run on a board. The sound arithmetic it calls (EarshotCore.h) is
-// tested on a computer; this file, which talks to the pins, is not. Written for ESP32 Arduino
-// core 3.x (ESP_I2S, rgbLedWrite), the core Clink's sketch was compiled with (3.3.13).
+// COMPILED (12 Dec 2026, arduino-cli 1.6.0, esp32:esp32 3.3.13, esp32c3, USB CDC On Boot on: no error)
+// but never run on a board. The sound arithmetic it calls (EarshotCore.h) is tested on a computer;
+// this file, which talks to the pins, is not. Written for ESP32 Arduino core 3.x (ESP_I2S, rgbLedWrite).
 // Libraries: Adafruit SSD1306, Adafruit GFX Library.
 //
 // Wiring (same board, screen, touch pad, motor stage and charger as Clink, plus a microphone and a light):
