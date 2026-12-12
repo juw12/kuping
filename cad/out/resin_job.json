@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-12",
+ "software": "PreForm 3.66.0.679",
+ "printer": "Form 3+",
+ "resin": "Rigid 10K V1",
+ "layer_height_mm": 0.1,
+ "print_setting": "Default v2.0",
+ "parts": {
+  "earshot_tub_form3": 1,
+  "earshot_lid_form3": 1
+ },
+ "orientation": {
+  "x_rotation_deg": 145,
+  "meaning": "already turned in the form3 files (inside faces the build platform, tilted 35 degrees); loaded as they are, not turned again in PreForm"
+ },
+ "supports": {
+  "method": "automatic, resin defaults (density 1.53, internal supports allowed)",
+  "touchpoint_mm": 0.5,
+  "touchpoints": 188,
+  "layout": "layout all",
+  "moved_by_hand": "none",
+  "where": "seen from below: touchpoints sit on the inside faces and along the open rims of the tub and the lid, with internal supports inside the tub; the outside faces carry none"
+ },
+ "print_time": "3h 41m",
+ "print_time_s": 13260,
+ "layers": 669,
+ "volume_ml": {
+  "with_supports_and_rafts": 38.59,
+  "models_only": 19.56,
+  "supports": 7.55,
+  "rafts": 11.48
+ },
+ "preform_checks": {
+  "undersupported": "pass",
+  "minima": "pass",
+  "cups": "pass",
+  "overlap": "pass"
+ },
+ "before_supports": {
+  "undersupported": "2 models flagged",
+  "minima": "13 flagged",
+  "cups": "pass",
+  "overlap": "pass"
+ },
+ "as_loaded_warning": "none: PreForm loaded both form3 files without a repair message; the cup check passed as loaded, so the flat print files were not needed",
+ "not_checked": [
+  "touchpoint count per part, and whether a touchpoint sits in a nut slot, the LED window, the microphone port or on a lid nose",
+  "no part has come back from the printer",
+  "size change after wash and cure",
+  "the printer was offline (PreForm showed a Rigid 10K V1 cartridge and tank from its last contact)"
+ ],
+ "limits": "a PreForm estimate with the printer offline; nothing was sent to the printer; the .form file is kept on the ASUS, not here"
+}
